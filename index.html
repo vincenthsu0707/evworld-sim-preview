@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾倫米世界 劍與魔法的大陸 v1.0</title>
+<style>
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+/* ── Reset & Base Variables ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+  --font-game: 'Fredoka', 'Noto Sans TC', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  --p1-color: #38bdf8;
+  --p1-color-glow: rgba(56, 189, 248, 0.4);
+  --p1-bg: linear-gradient(135deg, rgba(8, 25, 45, 0.65) 0%, rgba(3, 10, 20, 0.78) 100%);
+  
+  --p2-color: #f97316;
+  --p2-color-glow: rgba(249, 115, 22, 0.4);
+  --p2-bg: linear-gradient(135deg, rgba(35, 15, 5, 0.65) 0%, rgba(15, 5, 0, 0.78) 100%);
+
+  --border-gold: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #aa7c11 100%);
+  --border-silver: linear-gradient(135deg, #e6e6e6 0%, #a6a6a6 50%, #7f7f7f 100%);
+
+  /* Element border colors */
+  --elem-neutral-border: #8899aa;
+  --elem-neutral-glow:   rgba(136,153,170,0.35);
+  --elem-water-border:   #38bdf8;
+  --elem-water-glow:     rgba(56,189,248,0.35);
+  --elem-fire-border:    #f97316;
+  --elem-fire-glow:      rgba(249,115,22,0.35);
+  --elem-earth-border:   #4ade80;
+  --elem-earth-glow:     rgba(74,222,128,0.35);
+  --elem-wind-border:    #a3e635;
+  --elem-wind-glow:      rgba(163,230,53,0.35);
+  --elem-holy-border:    #fde047;
+  --elem-holy-glow:      rgba(253,224,71,0.40);
+  --elem-shadow-border:  #a855f7;
+  --elem-shadow-glow:    rgba(168,85,247,0.35);
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, rgba(30, 27, 75, 0.45) 0%, rgba(10, 8, 20, 0.82) 55%, #020205 100%), url('bg_map.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+  color: #d1d5db;
+  font-family: var(--font-main);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ── Typography & Title ── */
+h1 {
+  font-family: var(--font-game);
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #ffd700, #ffaa00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.15));
+  letter-spacing: 1px;
+  position: relative;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid #ffd700;
+  padding-bottom: 2px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #8b8a9f;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  font-family: var(--font-mono);
+}
+
+/* ── Panels & Layout ── */
+.input-panel {
+  background: rgba(15, 12, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.input-row:last-child { margin-bottom: 0; }
+
+.input-label {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-game);
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  min-width: 150px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+input[type="text"]:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15), inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.sample-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffd700;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-game);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 0 8px rgba(255,215,0,0.02);
+}
+.sample-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ffd700;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.15);
+}
+.sample-btn:active {
+  transform: translateY(0);
+}
+
+.role-select {
+  background: rgba(15, 21, 34, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  color: #e2e8f0;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-game);
+  outline: none;
+  transition: all 0.2s;
+  max-width: 180px;
+  margin-left: 8px;
+}
+.role-select:hover {
+  border-color: #ffd700;
+  background: rgba(26, 36, 56, 0.9);
+}
+.role-select optgroup {
+  background: #0d1522;
+  color: #94a3b8;
+  font-weight: bold;
+}
+.role-select option {
+  background: #0d1522;
+  color: #cbd5e1;
+}
+
+/* ── Control bar ── */
+.ctrl-bar {
+  background: rgba(15, 12, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+
+button.start-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 1px solid #34d399;
+  color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-game);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+button.start-btn:hover {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+button.start-btn:active {
+  transform: translateY(0) scale(1);
+}
+button.start-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+button.clear-btn {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-game);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+button.clear-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #f87171;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.cbx-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--font-game);
+}
+
+input[type="checkbox"] {
+  accent-color: #3b82f6;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+#speedWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-family: var(--font-game);
+}
+#speedWrap.hidden {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+input[type="range"] {
+  accent-color: #3b82f6;
+  width: 100px;
+  cursor: pointer;
+}
+
+/* ── Three-column battle layout ── */
+.battle-layout {
+  display: grid;
+  grid-template-columns: 290px minmax(290px, 1fr) 290px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ── Character card (side panels) ── */
+.char-card {
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  display: none; /* shown after sim loads */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Card Border Theme - gold/silver frame like Yugioh */
+.char-card.p1-theme {
+  --card-glow: rgba(56, 189, 248, 0.35);
+  background: var(--p1-bg);
+  border: 3px solid #38bdf8;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 15px rgba(56, 189, 248, 0.2);
+}
+.char-card.p2-theme {
+  --card-glow: rgba(249, 115, 22, 0.35);
+  background: var(--p2-bg);
+  border: 3px solid #f97316;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 15px rgba(249, 115, 22, 0.2);
+}
+
+/* Foil holographic effect on hover */
+.char-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.12) 45%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0.12) 55%, transparent 65%);
+  background-size: 250% 250%;
+  background-position: 200% 200%;
+  transition: background-position 0.6s ease;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  z-index: 5;
+}
+.char-card:hover {
+  transform: translateY(-8px) scale(1.025);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px var(--card-glow);
+}
+.char-card:hover::after {
+  background-position: 0% 0%;
+}
+
+.card-header {
+  padding: 18px 14px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+.p1-theme .card-header {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.15), transparent);
+}
+.p2-theme .card-header {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.15), transparent);
+}
+
+/* Card Avatar - Pokemon Card Artwork Window Vibe */
+.card-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.4);
+  border: 4px solid;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), inset 0 2px 8px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease;
+}
+.char-card:hover .card-avatar {
+  transform: scale(1.05) rotate(2deg);
+}
+
+.p1-theme .card-avatar { border-color: #38bdf8; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.5)); }
+.p2-theme .card-avatar { border-color: #f97316; filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.5)); }
+.card-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Character Name (Yu-Gi-Oh Card Name style but cute) */
+.card-name {
+  font-family: var(--font-game);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+.p1-theme .card-name { color: #bae6fd; }
+.p2-theme .card-name { color: #fed7aa; }
+
+/* Stars under character name (Yugioh Level style!) */
+.card-header::before {
+  content: '⭐⭐⭐⭐⭐';
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  margin-top: -6px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
+  display: block;
+  text-align: center;
+}
+
+/* Pokemon Style element and race badges */
+.card-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+.badge {
+  font-family: var(--font-game);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Race badges styles */
+.badge-race {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+}
+.badge-race.humanoid { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+.badge-race.demon { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+.badge-race.undead { background: rgba(107, 114, 128, 0.2); color: #d1d5db; border-color: rgba(107, 114, 128, 0.4); }
+.badge-race.plant { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+.badge-race.dragon { background: rgba(245, 158, 11, 0.2); color: #fde047; border-color: rgba(245, 158, 11, 0.4); }
+
+/* Pokemon Type capsule badges styles */
+.badge-element {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+.badge-element.fire { background: linear-gradient(135deg, #f97316, #ef4444); border-color: #f97316; }
+.badge-element.shadow { background: linear-gradient(135deg, #7c3aed, #4c1d95); border-color: #8b5cf6; }
+.badge-element.holy { background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; border-color: #fef08a; text-shadow: none; font-weight: 700; }
+.badge-element.water { background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-color: #60a5fa; }
+.badge-element.wind { background: linear-gradient(135deg, #10b981, #047857); border-color: #34d399; }
+.badge-element.earth { background: linear-gradient(135deg, #84cc16, #4f7a28); border-color: #a3e635; }
+.badge-element.neutral { background: linear-gradient(135deg, #6b7280, #374151); border-color: #9ca3af; }
+
+/* HP bar - Pokemon Card Style HP bar */
+.card-hp {
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+.card-hp-label {
+  font-family: var(--font-game);
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: #9ca3af;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.card-hp-label span:first-child {
+  color: #ff3b30;
+  letter-spacing: 1px;
+}
+.card-hp-label span:last-child {
+  color: #fff;
+  font-family: var(--font-mono);
+}
+
+.hp-track {
+  background: #09080f;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  height: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+}
+.hp-fill {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+.p1-theme .hp-fill {
+  background: linear-gradient(90deg, #0369a1, #0ea5e9, #7dd3fc);
+}
+.p2-theme .hp-fill {
+  background: linear-gradient(90deg, #b91c1c, #ea580c, #f97316);
+}
+
+/* Stats Section (RO Vibe with stat points bars) */
+.card-section {
+  padding: 12px 14px;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+}
+.card-section:last-child {
+  border-bottom: none;
+}
+.card-story-banner {
+  font-size: 0.72rem;
+  color: #8a9aaa;
+  line-height: 1.65;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 8px 14px 10px;
+  border-bottom: 1px solid #1a2a3a;
+  white-space: pre-wrap;
+}
+.card-story {
+  font-size: 0.73rem;
+  color: #7a8a9a;
+  line-height: 1.7;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.section-title {
+  font-family: var(--font-game);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #8b8a9f;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Stats grid */
+.stats-mini {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.stat-item {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 6px 4px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.stat-key {
+  font-family: var(--font-game);
+  font-size: 0.6rem;
+  color: #8b8a9f;
+  font-weight: 500;
+}
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+.p1-theme .stat-val { color: #38bdf8; text-shadow: 0 0 6px rgba(56,189,248,0.2); }
+.p2-theme .stat-val { color: #f97316; text-shadow: 0 0 6px rgba(249,115,22,0.2); }
+
+.stat-bar {
+  height: 3px;
+  background: #09080f;
+  border-radius: 2px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.p1-theme .stat-bar-fill { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+.p2-theme .stat-bar-fill { background: linear-gradient(90deg, #ea580c, #f97316); }
+
+/* Derived Mini Stats (Pokemon/Yugioh ATK/DEF look) */
+.derived-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.derived-item {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.derived-key {
+  font-family: var(--font-game);
+  font-size: 0.65rem;
+  color: #9ca3af;
+  font-weight: 600;
+}
+.derived-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.p1-theme .derived-val { color: #38bdf8; }
+.p2-theme .derived-val { color: #f97316; }
+
+/* Skills in Card - Yu-Gi-Oh text box style but cute */
+.skill-mini {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  transition: background 0.2s;
+}
+.skill-mini:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.skill-mini:last-child { margin-bottom: 0; }
+
+.skill-mini-name {
+  font-family: var(--font-game);
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+.p1-theme .skill-mini-name { color: #7dd3fc; }
+.p2-theme .skill-mini-name { color: #fdba74; }
+
+.skill-mini-elem {
+  font-family: var(--font-main);
+  font-size: 0.68rem;
+  color: #9cb3c9;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.skill-mini-power {
+  font-size: 0.68rem;
+  color: #a0c4e0;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.skill-mini-cond {
+  font-family: var(--font-main);
+  font-size: 0.65rem;
+  color: #ef4444;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* Placeholder state */
+.char-placeholder {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-family: var(--font-game);
+  font-weight: 500;
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-height: 380px;
+  justify-content: center;
+  background: rgba(0,0,0,0.15);
+  border-radius: 18px;
+}
+.char-placeholder-icon {
+  font-size: 3rem;
+  opacity: 0.35;
+  filter: grayscale(0.5);
+  animation: floatIcon 3s ease-in-out infinite alternate;
+}
+@keyframes floatIcon {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* ── Center battle column ── */
+.battle-center {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* VS Header (Yugioh style vs bar) */
+.vs-bar {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: rgba(15, 17, 30, 0.65);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+.vs-name {
+  font-family: var(--font-game);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+.vs-name-p1 { color: #f97316; text-align: right; }
+.vs-name-p2 { color: #a855f7; text-align: left; }
+.vs-text {
+  color: #ffd700;
+  font-family: var(--font-game);
+  font-size: 1.3rem;
+  font-weight: 900;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  font-style: italic;
+}
+
+/* Battle Log (RPG Scrollable Console) */
+#log {
+  background: rgba(5, 5, 10, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 18px;
+  height: 520px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-all;
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.6), 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.log-system { color: #eab308; }
+.log-p1     { color: #38bdf8; font-weight: bold; }
+.log-p2     { color: #f97316; font-weight: bold; }
+.log-detail { color: #6b7280; margin-left: 11ch; }
+.log-crit   { color: #ef4444; font-weight: bold; text-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+.log-dodge  { color: #10b981; font-weight: bold; }
+.log-miss   { color: #6b7280; font-style: italic; }
+.log-win    { color: #eab308; font-weight: bold; text-shadow: 0 0 12px rgba(234, 179, 8, 0.5); }
+.log-error  { color: #ef4444; }
+.log-hp     { color: #22c55e; }
+.log-skill  { color: #3b82f6; font-weight: bold; }
+
+/* ── Character Editor Modal ── */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+}
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  background: linear-gradient(145deg, #121024 0%, #080712 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  width: 560px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  font-family: var(--font-main);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-title {
+  font-family: var(--font-game);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.05);
+  border: none;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.ed-section { margin-bottom: 20px; }
+.ed-section-title {
+  font-family: var(--font-game);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.08);
+  padding-bottom: 6px;
+}
+
+.ed-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ed-label {
+  font-family: var(--font-game);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9ca3af;
+  min-width: 72px;
+}
+
+.ed-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e0f2fe;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  flex: 1;
+  transition: all 0.2s;
+}
+.ed-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+select.ed-input { cursor: pointer; }
+
+/* Preset Avatar Selector Styling */
+.preset-avatar-list {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.preset-avatar-item {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.preset-avatar-item:hover {
+  transform: scale(1.1) rotate(2deg);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.preset-avatar-item.selected {
+  border-color: #ffd700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  transform: scale(1.08);
+}
+.preset-avatar-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.radar-editor-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.stat-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.stat-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-cell label {
+  font-family: var(--font-game);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #9ca3af;
+}
+.stat-cell input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #3b82f6;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+}
+.stat-cell input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.stat-sum-bar {
+  font-family: var(--font-game);
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stat-sum-val { font-family: var(--font-mono); font-weight: bold; font-size: 0.95rem; }
+.stat-sum-val.ok { color: #10b981; }
+.stat-sum-val.warn { color: #f59e0b; }
+.stat-sum-val.over { color: #ef4444; }
+
+.stat-sum-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.stat-sum-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* Skill editor panel inside modal */
+.skill-editor {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.skill-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.skill-num {
+  font-family: var(--font-game);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #9ca3af;
+}
+.skill-del-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.skill-del-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.add-skill-btn {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  color: #9ca3af;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-game);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.add-skill-btn:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.ed-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 16px;
+}
+.ed-btn-cancel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #9ca3af;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-game);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.ed-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.ed-btn-import {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border: 1px solid #60a5fa;
+  color: #ffffff;
+  padding: 9px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-game);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  transition: all 0.2s;
+}
+.ed-btn-import:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .battle-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "center center"
+      "p1     p2";
+  }
+  #p1Card { grid-area: p1; }
+  #p2Card { grid-area: p2; }
+  .battle-center { grid-area: center; }
+}
+@media (max-width: 480px) {
+  .char-card { font-size: 0.8rem; }
+  .char-name { font-size: 1rem !important; }
+  .char-avatar { width: 72px !important; height: 72px !important; }
+  .skill-mini { padding: 6px 8px !important; }
+}
+/* ── Top Panel Collapse ── */
+#top-panel {
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease-out, margin-bottom 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding-top 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding-bottom 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 800px;
+  opacity: 1;
+  overflow: hidden;
+}
+#top-panel.collapsed {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  pointer-events: none;
+}
+
+/* ── SVG Arena & FX Styles ── */
+.stage-container {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  background: rgba(6, 5, 11, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* HP Buffer effect */
+.hp-buffer-rect {
+  transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Character Group CSS transitions */
+.stage-char-group {
+  transition: transform 0.16s cubic-bezier(0.22, 0.85, 0.36, 1);
+}
+
+/* Sprite Frame Multi-Pose Stack */
+.sprite-frame {
+  opacity: 0;
+  pointer-events: none;
+}
+.sprite-frame.is-active {
+  opacity: 1;
+}
+
+/* Motion layer (horizontal knockback / dodge / entrance / jump) */
+.char-motion-layer {
+  transform-origin: 60px 140px;
+}
+
+/* Idle Breathing animation (anchored at feet y=140) */
+.char-graphic-wrap {
+  animation: char-breath 2.2s ease-in-out infinite alternate;
+  transform-origin: 60px 140px;
+}
+#p2-stage-node .char-graphic-wrap {
+  animation-delay: -1.1s;
+}
+.char-graphic-wrap.anim-paused {
+  animation-play-state: paused !important;
+}
+.char-graphic-wrap.anim-no-breath {
+  animation: none !important;
+}
+
+@keyframes char-breath {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  100% {
+    transform: translateY(-3px) scale(0.992, 1.024);
+  }
+}
+
+/* Entrance animations */
+.enter-p1 {
+  animation: enter-from-left 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.enter-p2 {
+  animation: enter-from-right 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes enter-from-left {
+  0%   { transform: translate(-220px, -28px) scale(0.92); opacity: 0; }
+  65%  { transform: translate(12px, 0px) scale(1.03, 0.96); opacity: 1; }
+  85%  { transform: translate(-4px, -4px) scale(0.99, 1.02); opacity: 1; }
+  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+@keyframes enter-from-right {
+  0%   { transform: translate(220px, -28px) scale(0.92); opacity: 0; }
+  65%  { transform: translate(-12px, 0px) scale(1.03, 0.96); opacity: 1; }
+  85%  { transform: translate(4px, -4px) scale(0.99, 1.02); opacity: 1; }
+  100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+
+/* Casting / Charging animation */
+.anim-casting {
+  animation: char-casting 0.32s ease-in-out infinite alternate !important;
+}
+@keyframes char-casting {
+  0%   { transform: translateY(-2px) scale(0.985, 1.025); }
+  100% { transform: translateY(-8px) scale(1.02, 0.99); }
+}
+
+.cast-circle-fx {
+  transform-origin: 60px 140px;
+  animation: cast-circle-pulse 1.1s ease-in-out infinite alternate;
+}
+@keyframes cast-circle-pulse {
+  0%   { opacity: 0.55; transform: scale(0.92); }
+  100% { opacity: 0.95; transform: scale(1.08); }
+}
+.cast-ring-spin {
+  transform-origin: 60px 140px;
+  animation: cast-ring-rotate 2.4s linear infinite;
+}
+@keyframes cast-ring-rotate {
+  0%   { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 64; }
+}
+.cast-mote {
+  animation: cast-mote-rise 0.85s ease-out infinite;
+}
+@keyframes cast-mote-rise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.9; }
+  100% { transform: translateY(-95px) scale(0.2); opacity: 0; }
+}
+
+/* Physical Attack Anticipation & Strike */
+.anim-windup {
+  animation: char-windup 0.11s ease-out forwards !important;
+}
+@keyframes char-windup {
+  0%   { transform: translateX(0) skewX(0deg) scale(1); }
+  100% { transform: translateX(-14px) skewX(7deg) scale(0.96, 1.04); }
+}
+.anim-strike {
+  animation: char-strike 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+@keyframes char-strike {
+  0%   { transform: translateX(-10px) skewX(6deg) scale(0.97, 1.03); }
+  35%  { transform: translateX(22px) skewX(-10deg) scale(1.08, 0.95); }
+  75%  { transform: translateX(12px) skewX(-4deg) scale(1.02, 0.99); }
+  100% { transform: translateX(0) skewX(0deg) scale(1); }
+}
+
+/* Magic Skill Cast Release */
+.anim-magic-release {
+  animation: char-magic-release 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+@keyframes char-magic-release {
+  0%   { transform: translate(0, -6px) scale(0.96, 1.05); }
+  30%  { transform: translate(18px, -10px) skewX(-6deg) scale(1.07, 0.97); }
+  70%  { transform: translate(8px, -3px) skewX(-2deg) scale(1.02, 1); }
+  100% { transform: translate(0, 0) skewX(0deg) scale(1); }
+}
+
+/* Hit Knockback (Normal & Critical) */
+.anim-hit-p1 {
+  animation: hit-knock-left 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.anim-hit-p2 {
+  animation: hit-knock-right 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes hit-knock-left {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  22%  { transform: translate(-34px, -10px) rotate(-10deg); }
+  55%  { transform: translate(-22px, 0px) rotate(-4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes hit-knock-right {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  22%  { transform: translate(34px, -10px) rotate(10deg); }
+  55%  { transform: translate(22px, 0px) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.anim-crit-hit-p1 {
+  animation: crit-knock-left 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.anim-crit-hit-p2 {
+  animation: crit-knock-right 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes crit-knock-left {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  18%  { transform: translate(-62px, -26px) rotate(-18deg) scale(0.95, 1.06); }
+  45%  { transform: translate(-48px, 4px) rotate(-10deg) scale(1.05, 0.92); }
+  72%  { transform: translate(-18px, -6px) rotate(-3deg); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+@keyframes crit-knock-right {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  18%  { transform: translate(62px, -26px) rotate(18deg) scale(0.95, 1.06); }
+  45%  { transform: translate(48px, 4px) rotate(10deg) scale(1.05, 0.92); }
+  72%  { transform: translate(18px, -6px) rotate(3deg); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+/* Lucky Dodge Backstep + Hop */
+.dodge-p1 {
+  animation: dodge-back-left 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dodge-p2 {
+  animation: dodge-back-right 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dodge-back-left {
+  0%   { transform: translate(0, 0) skewX(0deg); opacity: 1; }
+  30%  { transform: translate(-52px, -22px) skewX(12deg); opacity: 0.65; }
+  65%  { transform: translate(-36px, -6px) skewX(5deg); opacity: 0.9; }
+  100% { transform: translate(0, 0) skewX(0deg); opacity: 1; }
+}
+@keyframes dodge-back-right {
+  0%   { transform: translate(0, 0) skewX(0deg); opacity: 1; }
+  30%  { transform: translate(52px, -22px) skewX(-12deg); opacity: 0.65; }
+  65%  { transform: translate(36px, -6px) skewX(-5deg); opacity: 0.9; }
+  100% { transform: translate(0, 0) skewX(0deg); opacity: 1; }
+}
+
+/* Miss Nimble Sidestep */
+.miss-evade-p1 {
+  animation: miss-lean-left 0.32s ease-out forwards;
+}
+.miss-evade-p2 {
+  animation: miss-lean-right 0.32s ease-out forwards;
+}
+@keyframes miss-lean-left {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  40%  { transform: translate(-20px, -6px) rotate(-7deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes miss-lean-right {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  40%  { transform: translate(20px, -6px) rotate(7deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Heal / Lifesteal Character Lift & Beam */
+.anim-heal {
+  animation: char-heal-lift 0.48s ease-out forwards !important;
+}
+@keyframes char-heal-lift {
+  0%   { transform: translateY(0) scale(1); }
+  40%  { transform: translateY(-10px) scale(1.04); }
+  100% { transform: translateY(0) scale(1); }
+}
+.heal-pillar-fx {
+  animation: heal-pillar-fade 0.65s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes heal-pillar-fade {
+  0%   { opacity: 0; transform: scaleX(0.4); }
+  25%  { opacity: 0.65; transform: scaleX(1.05); }
+  100% { opacity: 0; transform: scaleX(1.25); }
+}
+.heal-num-text {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 20px;
+  text-anchor: middle;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.85));
+  animation: float-dmg 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* Persistent Shield Dome */
+.shield-dome-fx {
+  animation: shield-dome-breathe 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes shield-dome-breathe {
+  0%   { opacity: 0.45; }
+  100% { opacity: 0.82; }
+}
+
+/* Status-specific Character Motion */
+.status-paralyzed-jitter {
+  animation: paralyze-jitter 0.14s steps(2) infinite !important;
+}
+@keyframes paralyze-jitter {
+  0%   { transform: translate(-2.5px, 0); }
+  50%  { transform: translate(2.5px, -1px); }
+  100% { transform: translate(-1.5px, 1px); }
+}
+.status-stunned-sway {
+  animation: stun-sway 0.9s ease-in-out infinite alternate !important;
+}
+@keyframes stun-sway {
+  0%   { transform: rotate(-5deg) translateX(-4px); }
+  100% { transform: rotate(5deg) translateX(4px); }
+}
+
+/* KO Collapse Animations */
+.anim-ko-sprite-p1 {
+  animation: ko-sprite-drop-left 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.anim-ko-sprite-p2 {
+  animation: ko-sprite-drop-right 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ko-sprite-drop-left {
+  0%   { transform: translate(0, 0); filter: brightness(1.4); }
+  25%  { transform: translate(-36px, -18px); filter: brightness(1); }
+  65%  { transform: translate(-44px, 6px); filter: saturate(0.45) brightness(0.75); }
+  100% { transform: translate(-40px, 2px); filter: saturate(0.35) brightness(0.68); }
+}
+@keyframes ko-sprite-drop-right {
+  0%   { transform: translate(0, 0); filter: brightness(1.4); }
+  25%  { transform: translate(36px, -18px); filter: brightness(1); }
+  65%  { transform: translate(44px, 6px); filter: saturate(0.45) brightness(0.75); }
+  100% { transform: translate(40px, 2px); filter: saturate(0.35) brightness(0.68); }
+}
+
+.anim-ko-fallback-p1 {
+  animation: ko-fallback-left 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.anim-ko-fallback-p2 {
+  animation: ko-fallback-right 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ko-fallback-left {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  30%  { transform: translate(-38px, -16px) rotate(-25deg); opacity: 0.95; }
+  100% { transform: translate(-46px, 28px) rotate(-78deg); opacity: 0.52; filter: grayscale(0.8); }
+}
+@keyframes ko-fallback-right {
+  0%   { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  30%  { transform: translate(38px, -16px) rotate(25deg); opacity: 0.95; }
+  100% { transform: translate(46px, 28px) rotate(78deg); opacity: 0.52; filter: grayscale(0.8); }
+}
+
+/* Victory Celebration */
+.anim-victory {
+  animation: char-victory-hop 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards, char-victory-glow 1.8s ease-in-out 0.75s infinite alternate !important;
+}
+@keyframes char-victory-hop {
+  0%   { transform: translateY(0) scale(1); }
+  35%  { transform: translateY(-24px) scale(1.06); }
+  68%  { transform: translateY(2px) scale(1.03, 0.96); }
+  100% { transform: translateY(-4px) scale(1.04); }
+}
+@keyframes char-victory-glow {
+  0%   { transform: translateY(-4px) scale(1.03); filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.55)); }
+  100% { transform: translateY(-9px) scale(1.05); filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.85)); }
+}
+.victory-beam-fx {
+  animation: victory-beam-in 0.7s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes victory-beam-in {
+  0%   { opacity: 0; }
+  100% { opacity: 0.6; }
+}
+.victory-sparkle {
+  animation: victory-sparkle-rise 1.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes victory-sparkle-rise {
+  0%   { transform: translateY(0) scale(0.4); opacity: 0; }
+  25%  { opacity: 1; }
+  100% { transform: translateY(-130px) scale(1.1); opacity: 0; }
+}
+
+
+/* Afterimage fade effect */
+.afterimage {
+  pointer-events: none;
+  animation: afterimage-fade 0.3s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes afterimage-fade {
+  0% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+/* ── Sword Slash VFX ── */
+.sword-slash {
+  stroke-width: 6;
+  stroke-linecap: round;
+  fill: none;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: slash-anim 0.22s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes slash-anim {
+  0% { stroke-dashoffset: 120; opacity: 1; }
+  100% { stroke-dashoffset: -120; opacity: 0; }
+}
+
+/* ── Magic Wave VFX ── */
+.magic-wave {
+  fill: none;
+  stroke-width: 4;
+  animation: wave-expand 0.38s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes wave-expand {
+  0% { r: 10; opacity: 0.8; stroke-width: 5; }
+  100% { r: 70; opacity: 0; stroke-width: 12; }
+}
+
+/* ── Shield VFX ── */
+.shield-vfx {
+  fill: none;
+  stroke-width: 5;
+  stroke-dasharray: 8 4;
+  animation: shield-pulse 0.75s ease-out forwards;
+}
+@keyframes shield-pulse {
+  0% { opacity: 0; r: 50; stroke-width: 8; }
+  30% { opacity: 0.8; r: 62; stroke-width: 4; }
+  100% { opacity: 0; r: 68; stroke-width: 1; }
+}
+
+/* ── Lifesteal / Heal Particle VFX ── */
+.lifesteal-particle {
+  font-family: var(--font-game);
+  font-size: 1.3rem;
+  font-weight: bold;
+  fill: #10b981;
+  animation: lifesteal-rise 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes lifesteal-rise {
+  0% { transform: translateY(0); opacity: 0.9; }
+  100% { transform: translateY(-60px); opacity: 0; }
+}
+
+
+/* Miss text floating */
+.miss-text {
+  font-family: var(--font-game);
+  font-size: 16px;
+  font-weight: 700;
+  fill: #94a3b8;
+  text-anchor: middle;
+  pointer-events: none;
+  animation: float-miss 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes float-miss {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { transform: translateY(-12px); opacity: 1; }
+  100% { transform: translateY(-38px); opacity: 0; }
+}
+
+/* Dodge text floating */
+.dodge-text {
+  font-family: var(--font-game);
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  fill: #10b981;
+  text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+  text-anchor: middle;
+  pointer-events: none;
+  animation: float-crit 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* Damage Popup Text */
+.dmg-text {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 22px;
+  text-anchor: middle;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
+  animation: float-dmg 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+@keyframes float-dmg {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  15% { transform: translateY(-22px) scale(1.25); opacity: 1; }
+  30% { transform: translateY(-32px) scale(1); opacity: 1; }
+  100% { transform: translateY(-64px) scale(0.85); opacity: 0; }
+}
+
+/* Critical Damage Popup Text */
+.crit-text {
+  font-family: var(--font-game);
+  font-weight: 900;
+  font-size: 30px;
+  text-anchor: middle;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.9));
+  animation: float-crit 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.35) forwards, shake-crit 0.15s infinite;
+}
+@keyframes float-crit {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  15% { transform: translateY(-28px) scale(1.7); opacity: 1; }
+  30% { transform: translateY(-38px) scale(1.3); opacity: 1; }
+  100% { transform: translateY(-75px) scale(1.1); opacity: 0; }
+}
+@keyframes shake-crit {
+  0% { transform: translateY(var(--ty, -28px)) translate(0px, 0px) scale(var(--ts, 1.3)); }
+  20% { transform: translateY(var(--ty, -28px)) translate(-1.5px, 1.5px) scale(var(--ts, 1.3)); }
+  40% { transform: translateY(var(--ty, -28px)) translate(1.5px, -1.5px) scale(var(--ts, 1.3)); }
+  60% { transform: translateY(var(--ty, -28px)) translate(-1px, -1px) scale(var(--ts, 1.3)); }
+  80% { transform: translateY(var(--ty, -28px)) translate(2px, 1px) scale(var(--ts, 1.3)); }
+  100% { transform: translateY(var(--ty, -28px)) translate(0px, 0px) scale(var(--ts, 1.3)); }
+}
+
+/* Block sparks particles */
+.block-spark {
+  stroke: #ffe066;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  animation: spark-fade 0.35s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes spark-fade {
+  0% { stroke-dasharray: 0, 100; stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dasharray: 20, 100; stroke-dashoffset: -35px; opacity: 0; }
+}
+
+/* Screen Shake Effect */
+.screen-shake {
+  animation: stage-shake 0.18s linear infinite;
+}
+@keyframes stage-shake {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-3.5px, 2px); }
+  20% { transform: translate(2px, -3.5px); }
+  30% { transform: translate(-2px, -2px); }
+  40% { transform: translate(3.5px, 1.5px); }
+  50% { transform: translate(-1px, 3.5px); }
+  60% { transform: translate(-3px, -1px); }
+  70% { transform: translate(2.5px, 2.5px); }
+  80% { transform: translate(-2.5px, -3px); }
+  90% { transform: translate(3px, -1.5px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Elemental Shockwaves */
+.shockwave {
+  fill: none;
+  stroke-width: 5px;
+  animation: shockwave-expand 0.55s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+@keyframes shockwave-expand {
+  0% { r: 5px; stroke-width: 12px; opacity: 1; }
+  100% { r: 140px; stroke-width: 1.5px; opacity: 0; }
+}
+.cross-vfx {
+  animation: cross-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes cross-fade {
+  0% { transform: scale(0.2) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.6) rotate(45deg); opacity: 0; }
+}
+
+/* Cast Interrupt Particle Visual */
+.cast-interrupt-particle {
+  fill: #f43f5e;
+  animation: interrupt-particle-move 0.45s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes interrupt-particle-move {
+  0% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* ── Element Impact Particles ── */
+.elem-particle {
+  animation: elem-particle-rise var(--dur, 0.75s) cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+@keyframes elem-particle-rise {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx, 0px), var(--dy, -50px)) scale(0); opacity: 0; }
+}
+
+/* ── Crit Burst Rays ── */
+.crit-ray {
+  stroke-linecap: round;
+  animation: crit-ray-fade 0.45s ease-out forwards;
+}
+@keyframes crit-ray-fade {
+  0%   { stroke-width: 4px; opacity: 1; stroke-dashoffset: 0; }
+  100% { stroke-width: 1px; opacity: 0; stroke-dashoffset: 40px; }
+}
+
+/* ── Crit Flash ── */
+.crit-flash {
+  animation: crit-flash-fade 0.18s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes crit-flash-fade {
+  0%   { opacity: 0.22; }
+  100% { opacity: 0; }
+}
+
+/* ── Magic Orb Projectile ── */
+.magic-orb {
+  animation: magic-orb-fly 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes magic-orb-fly {
+  0%   { transform: translateX(0);                        opacity: 1; }
+  85%  { transform: translateX(var(--travel));            opacity: 0.9; }
+  100% { transform: translateX(var(--travel)) scale(0.4); opacity: 0; }
+}
+
+/* ── Skill Label Pop above avatar ── */
+.skill-label-pop {
+  font-family: var(--font-game);
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  animation: skill-label-rise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes skill-label-rise {
+  0%   { transform: translateY(0px) scale(0.7); opacity: 0; }
+  15%  { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  70%  { opacity: 1; transform: translateY(-18px) scale(1); }
+  100% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+}
+
+/* ── Super Effective Text ── */
+.super-text {
+  font-family: var(--font-game);
+  font-size: 20px;
+  font-weight: 700;
+  paint-order: stroke fill;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  animation: super-float 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes super-float {
+  0%   { transform: translate(0, 0) scale(0.6); opacity: 1; }
+  60%  { transform: translate(0, -35px) scale(1.1); opacity: 1; }
+  100% { transform: translate(0, -55px) scale(1); opacity: 0; }
+}
+
+/* Character Graphic filters */
+.freeze-effect {
+  filter: saturate(0.45) brightness(1.18) contrast(1.08) hue-rotate(12deg) drop-shadow(0 0 11px rgba(125, 211, 252, 0.92));
+}
+.petrify-effect {
+  filter: grayscale(100%) sepia(14%) contrast(1.26) brightness(0.78) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.8));
+}
+.status-burning-glow {
+  filter: brightness(1.08) drop-shadow(0 0 10px rgba(249, 115, 22, 0.9));
+}
+.status-cursed-tint {
+  filter: saturate(0.72) brightness(0.84) drop-shadow(0 0 11px rgba(168, 85, 247, 0.92));
+}
+.status-blinded-tint {
+  filter: brightness(0.72) saturate(0.65) contrast(1.08) drop-shadow(0 0 7px rgba(15, 23, 42, 0.9));
+}
+.status-paralyzed-glow {
+  filter: drop-shadow(0 0 9px rgba(250, 204, 21, 0.92));
+}
+.hit-flash-effect {
+  filter: url(#hit-flash);
+}
+
+/* ── Status Effect Animations ── */
+/* Burning Fire Sparks */
+.burn-particle {
+  fill: #f97316;
+  filter: drop-shadow(0 0 2px #ef4444);
+  animation: float-burn var(--dur, 0.8s) ease-out infinite;
+}
+@keyframes float-burn {
+  0% { transform: translateY(0) scale(1) translateX(0); opacity: 0.9; }
+  100% { transform: translateY(-40px) scale(0.3) translateX(var(--rx, 0px)); opacity: 0; }
+}
+
+/* Paralyzed Thunderbolts */
+.thunderbolt {
+  stroke: #fef08a;
+  stroke-width: 2.5px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: thunder-flicker 0.25s steps(2) infinite;
+}
+@keyframes thunder-flicker {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.15; }
+}
+
+/* Cursed Purple Halo */
+.curse-halo {
+  fill: none;
+  stroke: #c084fc;
+  stroke-width: 2.5px;
+  stroke-dasharray: 6 4;
+  animation: rotate-halo 3s linear infinite;
+  transform-origin: 60px -25px; /* Center of orbit */
+}
+@keyframes rotate-halo {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Blinded white glow */
+.blind-glow {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 5px #ffffff);
+  animation: blind-pulsate 0.5s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+@keyframes blind-pulsate {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Stunned spinning stars */
+.stun-group {
+  animation: spin-stun 1.8s linear infinite;
+  transform-origin: 60px -25px; /* Center above character head */
+}
+@keyframes spin-stun {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.stun-star {
+  fill: #fbbf24;
+  filter: drop-shadow(0 0 2px #fbbf24);
+}
+
+/* ── Rich Canvas 2D VFX, Camera Zoom, Hitstop, Ground Shadows & Cut-In ── */
+.stage-camera {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.stage-camera > svg {
+  display: block;
+}
+.vfx-dim-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 52%, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.85) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.14s ease-out;
+}
+.vfx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.vfx-hitstop * {
+  animation-play-state: paused !important;
+}
+.char-ground-shadow {
+  fill: rgba(0, 0, 0, 0.52);
+  filter: blur(3px);
+  transition: opacity 0.25s ease;
+}
+
+/* Ultimate Cut-In Diagonal Anime Banner */
+.ult-cutin {
+  --cutin-accent: #facc15;
+  --cutin-deep: #f97316;
+  --cutin-rgb: 250, 204, 21;
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 26%;
+  height: 36%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 8%;
+  transform: skewY(-3.5deg) translateX(-110%);
+  background: linear-gradient(90deg,
+    rgba(6, 8, 18, 0.05) 0%,
+    rgba(10, 12, 26, 0.92) 18%,
+    rgba(var(--cutin-rgb), 0.32) 50%,
+    rgba(10, 12, 26, 0.92) 82%,
+    rgba(6, 8, 18, 0.05) 100%);
+  border-top: 2px solid var(--cutin-accent);
+  border-bottom: 2px solid var(--cutin-accent);
+  box-shadow: 0 0 28px rgba(var(--cutin-rgb), 0.55), inset 0 0 24px rgba(var(--cutin-rgb), 0.3);
+  overflow: hidden;
+}
+.ult-cutin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -12deg,
+    rgba(255, 255, 255, 0.09) 0px,
+    rgba(255, 255, 255, 0.09) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+  animation: cutin-speedlines 0.3s linear infinite;
+}
+.ult-cutin.from-right {
+  flex-direction: row-reverse;
+  transform: skewY(3.5deg) translateX(110%);
+}
+.ult-cutin.active.from-left {
+  animation: cutin-slide-left 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ult-cutin.active.from-right {
+  animation: cutin-slide-right 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ult-cutin-avatar {
+  width: clamp(54px, 11%, 92px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--cutin-accent);
+  box-shadow: 0 0 18px var(--cutin-accent);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.ult-cutin-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.ult-cutin.from-right .ult-cutin-text {
+  align-items: flex-end;
+  text-align: right;
+}
+.ult-cutin-char {
+  font-family: var(--font-game);
+  font-size: clamp(10px, 1.5vw, 13px);
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px #000;
+}
+.ult-cutin-skill {
+  font-family: var(--font-game);
+  font-size: clamp(18px, 3.2vw, 30px);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 14px var(--cutin-accent), 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+@keyframes cutin-speedlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 48px 0; }
+}
+@keyframes cutin-slide-left {
+  0%   { opacity: 0; transform: skewY(-3.5deg) translateX(-70%); }
+  18%  { opacity: 1; transform: skewY(-3.5deg) translateX(0%); }
+  78%  { opacity: 1; transform: skewY(-3.5deg) translateX(2%); }
+  100% { opacity: 0; transform: skewY(-3.5deg) translateX(65%); }
+}
+@keyframes cutin-slide-right {
+  0%   { opacity: 0; transform: skewY(3.5deg) translateX(70%); }
+  18%  { opacity: 1; transform: skewY(3.5deg) translateX(0%); }
+  78%  { opacity: 1; transform: skewY(3.5deg) translateX(-2%); }
+  100% { opacity: 0; transform: skewY(3.5deg) translateX(-65%); }
+}
+
+/* Akuma 瞬獄殺 Kanji 「天」 Finisher Overlay */
+.akuma-kanji-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(127, 29, 29, 0.35) 0%, rgba(0, 0, 0, 0.82) 100%);
+  opacity: 0;
+}
+.akuma-kanji-overlay span {
+  font-family: 'Noto Sans TC', serif;
+  font-size: clamp(68px, 14vw, 130px);
+  font-weight: 900;
+  color: #ff2a2a;
+  text-shadow: 0 0 26px #ef4444, 0 0 56px #991b1b, 0 4px 12px #000;
+  transform: scale(2.2);
+}
+.akuma-kanji-overlay.active {
+  animation: akuma-bg-flash 0.76s ease-out forwards;
+}
+.akuma-kanji-overlay.active span {
+  animation: akuma-kanji-stamp 0.76s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes akuma-bg-flash {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }
+  72%  { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+@keyframes akuma-kanji-stamp {
+  0%   { opacity: 0; transform: scale(2.4); }
+  18%  { opacity: 1; transform: scale(0.95); }
+  28%  { transform: scale(1.04); }
+  75%  { opacity: 1; transform: scale(1.0); }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+/* ── Arena Controls & SP Bar ── */
+#stageArenaTint {
+  transition: fill 0.45s ease;
+}
+.arena-ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.arena-select {
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-main);
+  cursor: pointer;
+}
+.arena-fx-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ── Replay Timeline Scrubber Bar ── */
+.replay-bar {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 15, 30, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 14px rgba(0,0,0,0.45);
+  width: 100%;
+  box-sizing: border-box;
+}
+.replay-btn {
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 6px;
+  width: 30px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.replay-btn:hover {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+.replay-track-wrap {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+.replay-scrubber {
+  width: 100%;
+  margin: 0;
+  accent-color: #38bdf8;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+.replay-markers {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 2px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 3;
+}
+.replay-marker {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  cursor: pointer;
+  box-shadow: 0 0 5px currentColor;
+  transition: transform 0.12s;
+}
+.replay-marker:hover {
+  transform: translateX(-50%) scale(1.6);
+}
+.replay-time {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #93c5fd;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.replay-step {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #64748b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── 8-Fighter Tournament Modal ── */
+.tourney-modal-box {
+  max-width: 1080px !important;
+  width: 95vw !important;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #0b1022 0%, #111827 100%);
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.85), 0 0 32px rgba(250, 204, 21, 0.08);
+}
+.tourney-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.tourney-roster-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.tourney-slot-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 4px 6px;
+  font-size: 0.72rem;
+}
+.tourney-slot-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+.tourney-slot-chip select {
+  background: transparent;
+  color: #e2e8f0;
+  border: none;
+  font-size: 0.72rem;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+}
+.tourney-slot-chip select option {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.tourney-bracket {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 0.85fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .tourney-bracket { grid-template-columns: 1fr; }
+}
+.tourney-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 10px;
+}
+.tourney-col-title {
+  text-align: center;
+  font-family: var(--font-game);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #facc15;
+  letter-spacing: 1px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(250, 204, 21, 0.2);
+}
+.tourney-match {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 0.2s;
+}
+.tourney-match.done {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.tourney-fighter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+.tourney-fighter.winner {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  font-weight: 700;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.tourney-fighter.loser {
+  opacity: 0.48;
+  text-decoration: line-through;
+}
+.tourney-fighter img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.tourney-fighter .tf-hp {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+.tourney-match-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+.tourney-mini-btn {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tourney-mini-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  color: #ffffff;
+}
+.tourney-mini-btn.run {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+}
+.tourney-champion-card {
+  background: radial-gradient(circle at top, rgba(250, 204, 21, 0.18), rgba(15, 23, 42, 0.92) 70%);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 210px;
+}
+.tourney-champion-card img {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #facc15;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+}
+
+/* ── Zero-AI Character Creator & 2x3 Sprite Slicer UI ── */
+.ed-quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  border-radius: 9px;
+}
+.ed-appearance-grid {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .ed-appearance-grid { grid-template-columns: 1fr; }
+}
+.ed-preview-box {
+  background: radial-gradient(circle at 50% 78%, rgba(56, 189, 248, 0.16), rgba(8, 12, 24, 0.94) 72%);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ed-preview-stage {
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
+}
+.ed-preview-stage img {
+  max-width: 144px;
+  max-height: 144px;
+  object-fit: contain;
+  display: none;
+}
+.ed-preview-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 0.72rem;
+  text-align: center;
+}
+.ed-pose-btns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+.ed-pose-btn {
+  background: rgba(30, 41, 59, 0.85);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 5px;
+  padding: 3px 2px;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.ed-pose-btn.active, .ed-pose-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+.ed-tint-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+.ed-tint-row input[type="range"] {
+  flex: 1;
+  accent-color: #a855f7;
+}
+.ed-tint-val {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  min-width: 40px;
+  text-align: right;
+}
+.ed-slice-status {
+  font-size: 0.73rem;
+  color: #6ee7b7;
+  margin-top: 6px;
+  min-height: 16px;
+  line-height: 1.4;
+}
+</style>
+</head>
+<body>
+<div id="top-panel">
+  <!-- Navigation -->
+  <nav class="nav-menu">
+    <a href="index.html" class="nav-link active">⚔️ 艾倫米世界 戰場</a>
+    <div class="nav-links">
+      <a href="story.html" class="nav-link">📜 創世故事</a>
+      <a href="guide.html" class="nav-link">📖 戰鬥指南</a>
+      <a href="tutorial.html" class="nav-link">💡 自創教學</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header style="text-align: center; margin-bottom: 32px;">
+    <h1 style="font-family: var(--font-game); font-size: 2.4rem; font-weight: 700; background: linear-gradient(to right, #ffd700, #ffaa00, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.25)); letter-spacing: 2px; margin-bottom: 6px; display: inline-block;">
+      艾倫米世界：雙神傳說
+    </h1>
+    <div class="subtitle" style="text-align: center; color: #8b8a9f; font-size: 0.9rem; letter-spacing: 1px; font-family: var(--font-mono); margin-bottom: 0;">
+      The Genesis &amp; Faction Feud of Ellenmi
+    </div>
+  </header>
+
+<!-- Input panel -->
+<div class="input-panel" id="top-panel">
+  <div class="input-row">
+    <span class="input-label">艾倫陣營 角色卡 URL</span>
+    <input type="text" id="p1url" placeholder="https://example.com/p1.html 或 /p1.html">
+    <select class="role-select" id="p1PresetSelect" onchange="loadPresetRoleHtml('p1', this.value)">
+      <option value="">或選擇預設角色網頁...</option>
+      <optgroup label="人類 (Humanoid)">
+        <option value="humanoid_attack">🎬 烈焰劍士（多幀動畫）</option>
+        <option value="humanoid_magic">🎬 聖光魔導士（多幀動畫）</option>
+        <option value="humanoid_sustain">🎬 岩壁守護者（多幀動畫）</option>
+        <option value="humanoid_female_magic">🎬 聖炎女魔導士（多幀動畫）</option>
+        <option value="humanoid_female_archer">🎬 聖弓女獵手（多幀動畫）</option>
+        <option value="humanoid_akuma">🎬 殺意豪鬼（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="惡魔 (Demon)">
+        <option value="demon_attack">🎬 炎鬼武士（多幀動畫）</option>
+        <option value="demon_magic">🎬 暗影巫師（多幀動畫）</option>
+        <option value="demon_sustain">🎬 虛空魔將（多幀動畫）</option>
+        <option value="demon_female_magic">🎬 魅影女術士（多幀動畫）</option>
+        <option value="demon_female_warrior">🎬 魔焰女戰士（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="不死 (Undead)">
+        <option value="undead_attack">🎬 骸骨騎士（多幀動畫）</option>
+        <option value="undead_magic">🎬 暗影死靈師（多幀動畫）</option>
+        <option value="undead_sustain">🎬 腐土不滅者（多幀動畫）</option>
+        <option value="undead_female_archer">🎬 亡骨女弓手（多幀動畫）</option>
+        <option value="undead_female_magic">🎬 冥骨女巫（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="植物 (Plant)">
+        <option value="plant_attack">🎬 疾風荊棘手（多幀動畫）</option>
+        <option value="plant_magic">🎬 水精靈師（多幀動畫）</option>
+        <option value="plant_sustain">🎬 古樹靈（多幀動畫）</option>
+        <option value="plant_female_archer">🎬 疾風藤蔓弓手（多幀動畫）</option>
+        <option value="plant_female_magic">🎬 翠葉精靈師（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="龍族 (Dragon)">
+        <option value="dragon_attack">🎬 疾風龍牙士（多幀動畫）</option>
+        <option value="dragon_magic">🎬 炎龍術士（多幀動畫）</option>
+        <option value="dragon_sustain">🎬 冰龍護衛（多幀動畫）</option>
+        <option value="dragon_female_magic">🎬 冰龍女法師（多幀動畫）</option>
+        <option value="dragon_female_warrior">🎬 龍族女騎士（多幀動畫）</option>
+      </optgroup>
+    </select>
+  </div>
+  <div class="input-row">
+    <span class="input-label">米森陣營 角色卡 URL</span>
+    <input type="text" id="p2url" placeholder="https://example.com/p2.html 或 /p2.html">
+    <select class="role-select" id="p2PresetSelect" onchange="loadPresetRoleHtml('p2', this.value)">
+      <option value="">或選擇預設角色網頁...</option>
+      <optgroup label="人類 (Humanoid)">
+        <option value="humanoid_attack">🎬 烈焰劍士（多幀動畫）</option>
+        <option value="humanoid_magic">🎬 聖光魔導士（多幀動畫）</option>
+        <option value="humanoid_sustain">🎬 岩壁守護者（多幀動畫）</option>
+        <option value="humanoid_female_magic">🎬 聖炎女魔導士（多幀動畫）</option>
+        <option value="humanoid_female_archer">🎬 聖弓女獵手（多幀動畫）</option>
+        <option value="humanoid_akuma">🎬 殺意豪鬼（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="惡魔 (Demon)">
+        <option value="demon_attack">🎬 炎鬼武士（多幀動畫）</option>
+        <option value="demon_magic">🎬 暗影巫師（多幀動畫）</option>
+        <option value="demon_sustain">🎬 虛空魔將（多幀動畫）</option>
+        <option value="demon_female_magic">🎬 魅影女術士（多幀動畫）</option>
+        <option value="demon_female_warrior">🎬 魔焰女戰士（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="不死 (Undead)">
+        <option value="undead_attack">🎬 骸骨騎士（多幀動畫）</option>
+        <option value="undead_magic">🎬 暗影死靈師（多幀動畫）</option>
+        <option value="undead_sustain">🎬 腐土不滅者（多幀動畫）</option>
+        <option value="undead_female_archer">🎬 亡骨女弓手（多幀動畫）</option>
+        <option value="undead_female_magic">🎬 冥骨女巫（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="植物 (Plant)">
+        <option value="plant_attack">🎬 疾風荊棘手（多幀動畫）</option>
+        <option value="plant_magic">🎬 水精靈師（多幀動畫）</option>
+        <option value="plant_sustain">🎬 古樹靈（多幀動畫）</option>
+        <option value="plant_female_archer">🎬 疾風藤蔓弓手（多幀動畫）</option>
+        <option value="plant_female_magic">🎬 翠葉精靈師（多幀動畫）</option>
+      </optgroup>
+      <optgroup label="龍族 (Dragon)">
+        <option value="dragon_attack">🎬 疾風龍牙士（多幀動畫）</option>
+        <option value="dragon_magic">🎬 炎龍術士（多幀動畫）</option>
+        <option value="dragon_sustain">🎬 冰龍護衛（多幀動畫）</option>
+        <option value="dragon_female_magic">🎬 冰龍女法師（多幀動畫）</option>
+        <option value="dragon_female_warrior">🎬 龍族女騎士（多幀動畫）</option>
+      </optgroup>
+    </select>
+  </div>
+  <div class="input-row" style="justify-content: flex-end; margin-bottom: 0;">
+    <button class="sample-btn" id="toggleAdvancedBtn" onclick="toggleAdvancedConfig()" style="border-color: rgba(255, 215, 0, 0.2); color: #ffd700; background: rgba(255, 255, 255, 0.02);">🛠️ 開啟進階自訂 (貼入 JSON / 編輯)</button>
+  </div>
+
+  <div id="advanced-config-panel" style="display: none; border-top: 1px dashed rgba(255, 255, 255, 0.06); padding-top: 14px; margin-top: 14px;">
+    <div class="input-row" style="margin-bottom:4px">
+      <span class="input-label" style="color:#64748b;font-size:0.75rem">或貼入角色卡 HTML / JSON 字串</span>
+    </div>
+    <div class="input-row">
+      <span class="input-label">艾倫陣營 組態</span>
+      <input type="text" id="p1json" placeholder='貼入 HTML 或 {"meta":{...},"stats":{...},"skills":[...]}'>
+      <button class="sample-btn" onclick="loadSample('p1')">產生艾倫陣營角色</button>
+      <button class="sample-btn" onclick="openEditor('p1')" style="border-color:#1a3a5a;color:#4477aa">✏️ 編輯</button>
+    </div>
+    <div class="input-row" style="margin-bottom:0">
+      <span class="input-label">米森陣營 組態</span>
+      <input type="text" id="p2json" placeholder='貼入 HTML 或 {"meta":{...},"stats":{...},"skills":[...]}'>
+      <button class="sample-btn" onclick="loadSample('p2')">產生米森陣營角色</button>
+      <button class="sample-btn" onclick="openEditor('p2')" style="border-color:#3a1a1a;color:#aa4444">✏️ 編輯</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Controls -->
+<div class="ctrl-bar">
+  <button class="start-btn" id="startBtn" onclick="startSim()">▶ 開始模擬</button>
+  <button class="sample-btn" id="quickAnimDemoBtn" onclick="startAnimShowcase()" style="border-color:#f59e0b;color:#fbbf24;background:rgba(245,158,11,0.1);" title="一鍵隨機挑選多幀動畫角色立即開戰">🎬 動畫對決試看</button>
+  <button class="sample-btn" id="tournamentBtn" onclick="openTournamentModal()" style="border-color:#facc15;color:#fde047;background:rgba(250,204,21,0.12);" title="開啟 8 強淘汰賽錦標賽並支援任意場次實況重播">🏆 8 強錦標賽</button>
+  <button class="clear-btn" onclick="clearLog()">✕ 清除</button>
+  <div class="cbx-wrap">
+    <input type="checkbox" id="realtimeMode" checked>
+    <label for="realtimeMode">實戰模式</label>
+  </div>
+  <div id="speedWrap">
+    <label for="speedSlider">速度</label>
+    <input type="range" id="speedSlider" min="1" max="5" value="3">
+    <span id="speedLabel" style="color:#88aacc;min-width:28px">普通</span>
+  </div>
+  <div class="arena-ctrl-group" title="切換戰鬥場地與天氣粒子，可勾選開啟對應屬性實戰加成">
+    <select id="arenaSelect" class="arena-select" onchange="onArenaChange()">
+      <option value="colosseum">🏛️ 古羅馬神殿 (標準)</option>
+      <option value="glacier">❄️ 極寒冰原 (水+15% / 冰凍+25%)</option>
+      <option value="volcano">🌋 烈焰火山 (火+15% / 燃燒4%)</option>
+      <option value="graveyard">💀 幽暗墓園 (暗+15% / 吸血+3%)</option>
+      <option value="sanctuary">🌿 精靈秘境 (風光+12% / 回血+1%)</option>
+    </select>
+    <label class="arena-fx-label">
+      <input type="checkbox" id="arenaEffectsToggle" checked style="accent-color:#38bdf8;">
+      場地加成
+    </label>
+  </div>
+  <button class="sample-btn" id="sfxToggleBtn" onclick="_sfxEnabled=!_sfxEnabled;this.textContent=_sfxEnabled?'🔊 音效':'🔇 靜音';this.style.opacity=_sfxEnabled?'1':'0.5';" style="border-color:#4ade80;color:#4ade80;">🔊 音效</button>
+  <button class="sample-btn" id="vfxToggleBtn" onclick="toggleRichVFX(this)" style="border-color:#c084fc;color:#e9d5ff;background:rgba(168,85,247,0.12);" title="切換 60fps 華麗粒子與必殺 Cut-in 特效">✨ 華麗特效</button>
+  <button class="sample-btn" id="togglePanelBtn" onclick="toggleTopPanel()" style="border-color:#3b82f6;color:#60a5fa;margin-left:auto;">⚙️ 收起設定</button>
+</div>
+
+<!-- Three-column battle area -->
+<div class="battle-layout">
+
+  <!-- P1 Card -->
+  <div class="char-card p1-theme" id="p1Card">
+    <div class="char-placeholder">
+      <div class="char-placeholder-icon">🛡️</div>
+      <div>等待 P1<br>角色卡載入</div>
+    </div>
+  </div>
+
+  <!-- Center: VS bar + log -->
+  <div class="battle-center">
+    <div class="vs-bar" id="vsBar">
+      <span class="vs-name vs-name-p1" id="vsNameP1">—</span>
+      <span class="vs-text">VS</span>
+      <span class="vs-name vs-name-p2" id="vsNameP2">—</span>
+    </div>
+    
+    <!-- SVG Arena stage container -->
+    <div class="stage-container" id="stageContainer" style="display: none; width: 100%; margin-bottom: 12px; position: relative;">
+      <div class="stage-camera" id="stageCamera">
+      <svg id="battleStage" viewBox="0 0 800 400" style="width: 100%; height: auto; overflow: visible;">
+        <!-- SVG Definitions -->
+        <defs>
+          <!-- Grid Pattern -->
+          <pattern id="stage-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" />
+          </pattern>
+          
+          <!-- Platforms / Shadow gradients -->
+          <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(0,0,0,0)" />
+            <stop offset="100%" stop-color="rgba(0,0,0,0.7)" />
+          </linearGradient>
+
+          <radialGradient id="platformGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(59, 130, 246, 0.25)" />
+            <stop offset="100%" stop-color="rgba(0, 0, 0, 0)" />
+          </radialGradient>
+          <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(0, 0, 0, 0.6)" />
+            <stop offset="100%" stop-color="rgba(0, 0, 0, 0)" />
+          </radialGradient>
+
+          <!-- Status Filters -->
+          <!-- Freeze filter: Blue tint -->
+          <filter id="freeze-filter">
+            <feColorMatrix type="matrix" values="
+              0.2  0    0    0   0
+              0    0.5  0    0   0.3
+              0    0    1.2  0   0.5
+              0    0    0    1   0" />
+          </filter>
+          
+          <!-- Petrify filter: Grayscale -->
+          <filter id="petrify-filter">
+            <feColorMatrix type="matrix" values="
+              0.3 0.3 0.3 0 0.1
+              0.3 0.3 0.3 0 0.1
+              0.3 0.3 0.3 0 0.1
+              0   0   0   1 0" />
+          </filter>
+          
+          <!-- Hit flash filter: White overlay -->
+          <filter id="hit-flash">
+            <feColorMatrix type="matrix" values="
+              1 1 1 0 1
+              1 1 1 0 1
+              1 1 1 0 1
+              0 0 0 1 0" />
+          </filter>
+
+          <!-- Clip Paths for Avatars -->
+          <clipPath id="avatar-clip-circle">
+            <circle cx="60" cy="60" r="54" />
+          </clipPath>
+        </defs>
+
+        <!-- Stage Background -->
+        <image id="stageBgImage" href="battle-bg.jpeg" x="0" y="0" width="800" height="400" preserveAspectRatio="xMidYMid slice" />
+        <!-- 暗色／場地氛圍遮罩 -->
+        <rect id="stageArenaTint" width="800" height="400" fill="rgba(0,0,0,0.45)" />
+        <!-- 場景光暈層：技能觸發時由 JS 控制 -->
+        <radialGradient id="sceneGlowP1" cx="25%" cy="70%" r="55%">
+          <stop id="sceneGlowP1Color" offset="0%" stop-color="rgba(255,255,255,0)" />
+          <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+        </radialGradient>
+        <radialGradient id="sceneGlowP2" cx="75%" cy="70%" r="55%">
+          <stop id="sceneGlowP2Color" offset="0%" stop-color="rgba(255,255,255,0)" />
+          <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+        </radialGradient>
+        <rect id="sceneGlowRectP1" width="800" height="400" fill="url(#sceneGlowP1)" opacity="0" />
+        <rect id="sceneGlowRectP2" width="800" height="400" fill="url(#sceneGlowP2)" opacity="0" />
+        <!-- 地板反光層 -->
+        <rect id="floorReflect" y="260" width="800" height="140" fill="rgba(255,255,255,0)" opacity="0" />
+        <rect y="260" width="800" height="140" fill="url(#floorFade)" />
+        <line x1="0" y1="280" x2="800" y2="280" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+        
+        <!-- Platforms & Shadows -->
+        <ellipse cx="200" cy="300" rx="90" ry="25" fill="url(#shadowGrad)" />
+        <ellipse cx="200" cy="300" rx="80" ry="20" fill="url(#platformGrad)" id="p1Platform" />
+        
+        <ellipse cx="600" cy="300" rx="90" ry="25" fill="url(#shadowGrad)" />
+        <ellipse cx="600" cy="300" rx="80" ry="20" fill="url(#platformGrad)" id="p2Platform" />
+
+        <!-- FX / Shockwaves Background layer -->
+        <g id="fx-bg-layer"></g>
+
+        <!-- Character 1 Group (P1) -->
+        <g id="p1-stage-node" transform="translate(140, 160)" class="stage-char-group">
+          <ellipse class="char-ground-shadow" cx="60" cy="142" rx="52" ry="11" />
+          <g class="char-aura-layer"></g>
+          <g class="char-motion-layer">
+            <g class="char-facing-layer">
+              <g class="char-graphic-wrap">
+                <circle cx="60" cy="60" r="55" fill="rgba(0,0,0,0.6)" stroke="#ff6600" stroke-width="4" />
+                <text x="60" y="68" font-family="var(--font-game)" font-size="24" fill="#ffaa44" text-anchor="middle">P1</text>
+              </g>
+            </g>
+          </g>
+          <g class="char-front-aura-layer"></g>
+          <!-- Status effects icon container -->
+          <g id="p1StageStatusIcons" transform="translate(60, -92)"></g>
+        </g>
+
+        <!-- Character 2 Group (P2) -->
+        <g id="p2-stage-node" transform="translate(540, 160)" class="stage-char-group">
+          <ellipse class="char-ground-shadow" cx="60" cy="142" rx="52" ry="11" />
+          <g class="char-aura-layer"></g>
+          <g class="char-motion-layer">
+            <g class="char-facing-layer">
+              <g class="char-graphic-wrap">
+                <circle cx="60" cy="60" r="55" fill="rgba(0,0,0,0.6)" stroke="#a855f7" stroke-width="4" />
+                <text x="60" y="68" font-family="var(--font-game)" font-size="24" fill="#c084fc" text-anchor="middle">P2</text>
+              </g>
+            </g>
+          </g>
+          <g class="char-front-aura-layer"></g>
+          <!-- Status effects icon container -->
+          <g id="p2StageStatusIcons" transform="translate(60, -92)"></g>
+        </g>
+
+        <!-- Bottom HP bar panel (fixed to stage bottom) -->
+        <g id="stage-bottom-hud">
+          <!-- 底部半透明遮罩 -->
+          <rect x="0" y="358" width="800" height="42" fill="rgba(0,0,0,0.55)" />
+
+          <!-- P1 HP (左側) -->
+          <text x="16" y="372" font-family="var(--font-game)" font-size="10" fill="#10b981" font-weight="600">HP</text>
+          <rect x="32" y="363" width="300" height="9" rx="4.5" fill="#0a0f0a" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect id="p1StageHpBuffer" x="32" y="363" width="300" height="9" rx="4.5" fill="#ef4444" class="hp-buffer-rect"/>
+          <rect id="p1StageHpFill"   x="32" y="363" width="300" height="9" rx="4.5" fill="#10b981"/>
+          <!-- P1 SP -->
+          <rect x="32" y="374" width="300" height="3.5" rx="1.75" fill="rgba(15,23,42,0.9)"/>
+          <rect id="p1StageSpFill" x="32" y="374" width="300" height="3.5" rx="1.75" fill="#38bdf8"/>
+          <!-- P1 cast bar -->
+          <g id="p1StageCastGroup" style="display:none;">
+            <rect x="32" y="379" width="300" height="4.5" rx="2.25" fill="#0a0f0a"/>
+            <rect id="p1StageCastFill" x="32" y="379" width="0" height="4.5" rx="2.25" fill="#3b82f6"/>
+          </g>
+
+          <!-- P2 HP (右側，鏡像) -->
+          <text x="784" y="372" font-family="var(--font-game)" font-size="10" fill="#f87171" font-weight="600" text-anchor="end">HP</text>
+          <rect x="468" y="363" width="300" height="9" rx="4.5" fill="#0a0f0a" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <rect id="p2StageHpBuffer" x="468" y="363" width="300" height="9" rx="4.5" fill="#ef4444" class="hp-buffer-rect"/>
+          <rect id="p2StageHpFill"   x="468" y="363" width="300" height="9" rx="4.5" fill="#f87171"/>
+          <!-- P2 SP -->
+          <rect x="468" y="374" width="300" height="3.5" rx="1.75" fill="rgba(15,23,42,0.9)"/>
+          <rect id="p2StageSpFill" x="468" y="374" width="300" height="3.5" rx="1.75" fill="#818cf8"/>
+          <!-- P2 cast bar -->
+          <g id="p2StageCastGroup" style="display:none;">
+            <rect x="468" y="379" width="300" height="4.5" rx="2.25" fill="#0a0f0a"/>
+            <rect id="p2StageCastFill" x="468" y="379" width="0" height="4.5" rx="2.25" fill="#3b82f6"/>
+          </g>
+
+          <!-- 中央 VS 分隔 -->
+          <text x="400" y="376" font-family="var(--font-game)" font-size="11" fill="rgba(255,255,255,0.3)" text-anchor="middle" font-weight="700">VS</text>
+
+          <!-- P1 名字 + 狀態 -->
+          <text id="p1StatusLabelName" x="16" y="394" font-family="var(--font-game)" font-size="10" fill="#ff8833" font-weight="700">P1:</text>
+          <text id="p1StatusSvgList" x="120" y="394" font-family="var(--font-game)" font-size="10" fill="rgba(255,255,255,0.45)">無狀態</text>
+
+          <!-- P2 名字 + 狀態 -->
+          <text id="p2StatusLabelName" x="784" y="394" font-family="var(--font-game)" font-size="10" fill="#c084fc" font-weight="700" text-anchor="end">:P2</text>
+          <text id="p2StatusSvgList" x="680" y="394" font-family="var(--font-game)" font-size="10" fill="rgba(255,255,255,0.45)" text-anchor="end">無狀態</text>
+        </g>
+
+        <!-- FX / Damage Numbers Foreground layer -->
+        <g id="fx-fg-layer"></g>
+      </svg>
+      <!-- Dramatic Spotlight Dimming Overlay -->
+      <div id="vfxDimOverlay" class="vfx-dim-overlay"></div>
+      <!-- 60fps Canvas 2D Additive-Glow VFX Layer -->
+      <canvas id="vfxCanvas" class="vfx-canvas"></canvas>
+      <!-- Anime Ultimate Cut-In Banner -->
+      <div id="ultCutIn" class="ult-cutin">
+        <img id="ultCutInAvatar" class="ult-cutin-avatar" src="" alt="" />
+        <div class="ult-cutin-text">
+          <div id="ultCutInChar" class="ult-cutin-char"></div>
+          <div id="ultCutInSkill" class="ult-cutin-skill"></div>
+        </div>
+      </div>
+      <!-- Akuma 瞬獄殺 Special Kanji Finisher -->
+      <div id="akumaKanjiOverlay" class="akuma-kanji-overlay"><span>天</span></div>
+      </div>
+    </div>
+
+    <!-- Replay Timeline Scrubber Bar -->
+    <div id="replayBar" class="replay-bar">
+      <button class="replay-btn" id="replayRestartBtn" onclick="replayRestart()" title="從頭重播">⏮</button>
+      <button class="replay-btn" id="replayPauseBtn" onclick="replayTogglePause()" title="暫停 / 繼續">⏸</button>
+      <button class="replay-btn" id="replayStepBtn" onclick="replayStepForward()" title="單步前進">⏭</button>
+      <div class="replay-track-wrap">
+        <div id="replayMarkers" class="replay-markers"></div>
+        <input type="range" id="replayScrubber" class="replay-scrubber" min="0" max="0" value="0" oninput="replayOnScrub(this.value)">
+      </div>
+      <span id="replayTimeLabel" class="replay-time">00:00.0 / 00:00.0</span>
+      <span id="replayStepLabel" class="replay-step">0/0</span>
+    </div>
+
+    <!-- Real-time Battle Text Banner (under arena) -->
+    <div id="battleTextBanner" style="display: none; background: rgba(11, 11, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 10px; margin-bottom: 12px; color: #facc15; font-family: var(--font-game); font-size: 15px; font-weight: bold; text-align: center; min-height: 42px; box-sizing: border-box; align-items: center; justify-content: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); width: 100%;">
+      ⚔️ 準備對決...
+    </div>
+
+    <!-- Stage Status Bar (moved into SVG HUD) -->
+    <div id="stageStatusBar" style="display:none;">
+      <div id="p1StatusPanel"><div id="p1StatusList"></div></div>
+      <div id="p2StatusPanel"><div id="p2StatusList"></div></div>
+    </div>
+
+    <div id="log"><span class="log-system">⚔️ 歡迎來到 艾倫米世界 劍與魔法的大陸 v2.0
+點擊「產生艾倫陣營角色」或「產生米森陣營角色」可隨機載入預設角色，或點「✏️ 編輯」免 AI 一鍵生成＋26 套多幀外觀即時染色！
+想用自己的 LLM 設計專屬角色與 2×3 六動作圖？
+🎨 <a href="elanmi-sprite-skill.md" download style="color:#e879f9;text-decoration:underline;font-weight:700;">下載進階 Skill：角色 JSON ＋ 立繪 ＋ 2×3 六動作生圖</a> | 📥 <a href="elanmi-char.md" download style="color:#7af;text-decoration:underline;">下載基礎 /elanmi-char Skill</a>
+📜 <a href="story.html" style="color:#ffd700;text-decoration:underline;">創世故事</a> | 📖 <a href="guide.html" style="color:#ffd700;text-decoration:underline;">戰鬥指南</a> | 💡 <a href="tutorial.html" style="color:#ffd700;text-decoration:underline;">自創教學</a></span></div>
+  </div>
+
+  <!-- P2 Card -->
+  <div class="char-card p2-theme" id="p2Card">
+    <div class="char-placeholder">
+      <div class="char-placeholder-icon">⚔️</div>
+      <div>等待 P2<br>角色卡載入</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Character Editor Modal -->
+<div class="modal-backdrop" id="charEditorModal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span id="edModalTitle">⚔️ 角色編輯器</span>
+      <button class="modal-close" onclick="closeEditor()">✕</button>
+    </div>
+
+    <!-- Zero-AI Quick Generator & LLM Skill Download Bar -->
+    <div class="ed-quick-bar">
+      <select id="edGenArchetype" class="arena-select" title="選擇隨機生成角色定位">
+        <option value="random">🎲 隨機定位</option>
+        <option value="burst">⚔️ 物理爆發</option>
+        <option value="mage">🔮 魔法砲台</option>
+        <option value="combo">❄️ 控場元素連擊</option>
+        <option value="tank">🛡️ 坦補淨化持久</option>
+        <option value="speed">⚡ 疾風多段斷招</option>
+      </select>
+      <button type="button" class="sample-btn" id="edQuickGenBtn" onclick="edGenerateRandomChar()" style="border-color:#c084fc;color:#f3e8ff;background:rgba(168,85,247,0.2);font-weight:700;">🎲 免 AI 一鍵生成角色</button>
+      <a href="elanmi-sprite-skill.md" download class="sample-btn" style="margin-left:auto;border-color:rgba(56,189,248,0.45);color:#7dd3fc;text-decoration:none;font-size:0.74rem;" title="下載供自己的 LLM（Gemini / ChatGPT / Claude）生立繪與 2×3 動畫圖的 Skill">📥 下載角色＆2×3生圖 Skill</a>
+    </div>
+
+    <!-- Meta -->
+    <div class="ed-section">
+      <div class="ed-section-title">基本資訊</div>
+      <div class="ed-row">
+        <span class="ed-label">名稱</span>
+        <input class="ed-input" id="edName" type="text" maxlength="12" placeholder="最多 12 字元">
+      </div>
+      <div class="ed-row">
+        <span class="ed-label">種族</span>
+        <select class="ed-input" id="edRace">
+          <option value="humanoid">人類 humanoid</option>
+          <option value="demon">惡魔 demon</option>
+          <option value="undead">不死 undead</option>
+          <option value="plant">植物 plant</option>
+          <option value="dragon">龍族 dragon</option>
+        </select>
+        <span class="ed-label" style="min-width:44px;margin-left:8px">屬性</span>
+        <select class="ed-input" id="edElement">
+          <option value="neutral">⚪ neutral</option>
+          <option value="water">💧 water</option>
+          <option value="fire">🔥 fire</option>
+          <option value="earth">🌿 earth</option>
+          <option value="wind">🌀 wind</option>
+          <option value="holy">✨ holy</option>
+          <option value="shadow">🌑 shadow</option>
+        </select>
+      </div>
+      <div class="ed-row">
+        <span class="ed-label">頭像 URL</span>
+        <input class="ed-input" id="edImageUrl" type="text" placeholder="選填，圖片網址">
+      </div>
+      <div class="ed-row" style="flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 8px;">
+        <span class="ed-label" style="font-size: 0.8rem; color: #9ca3af;">預設頭像 (點擊選擇)</span>
+        <div class="preset-avatar-list" id="edPresetAvatars">
+          <!-- dynamically rendered via JS based on selected race -->
+        </div>
+      </div>
+      <div class="ed-row" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <span class="ed-label">角色故事 <span style="color:#445566;font-weight:400">（選填）</span></span>
+        <textarea class="ed-input" id="edStory" rows="3" maxlength="200" placeholder="簡短背景故事，最多 200 字…" style="width:100%;resize:vertical;min-height:64px;font-family:var(--font-main);font-size:0.82rem;line-height:1.6;color:#94a3b8"></textarea>
+      </div>
+    </div>
+
+    <!-- Multi-Pose Sprite Appearance, Live Hue Tinting & 2x3 Auto-Slicer -->
+    <div class="ed-section">
+      <div class="ed-section-title">🎬 多幀動畫外觀與染色（免 AI 套用 26 套骨架 ／ 或匯入自製 2×3 圖自動去背切幀）</div>
+      <div class="ed-appearance-grid">
+        <div class="ed-preview-box">
+          <div class="ed-preview-stage" id="edSpritePreviewStage">
+            <img id="edSpritePreviewImg" src="" alt="外觀預覽">
+            <div id="edSpritePreviewEmpty" class="ed-preview-empty">尚未選擇多幀外觀<br>（可從右側挑選）</div>
+          </div>
+          <div class="ed-pose-btns" id="edPoseBtns">
+            <button type="button" class="ed-pose-btn active" data-pose="idle" onclick="edSetPreviewPose('idle')">待機</button>
+            <button type="button" class="ed-pose-btn" data-pose="cast" onclick="edSetPreviewPose('cast')">詠唱</button>
+            <button type="button" class="ed-pose-btn" data-pose="attack" onclick="edSetPreviewPose('attack')">攻擊</button>
+            <button type="button" class="ed-pose-btn" data-pose="hit" onclick="edSetPreviewPose('hit')">受擊</button>
+            <button type="button" class="ed-pose-btn" data-pose="ko" onclick="edSetPreviewPose('ko')">倒地</button>
+            <button type="button" class="ed-pose-btn" data-pose="victory" onclick="edSetPreviewPose('victory')">勝利</button>
+          </div>
+        </div>
+        <div>
+          <div class="ed-row" style="margin-bottom:8px;">
+            <span class="ed-label" style="min-width:66px">動畫骨架</span>
+            <select class="ed-input" id="edSpriteTemplate" onchange="edSelectSpriteTemplate(this.value)"></select>
+          </div>
+          <div class="ed-tint-row">
+            <span style="min-width:44px">色相</span>
+            <input type="range" id="edTintHue" min="-180" max="180" value="0" oninput="edOnTintInput()">
+            <span class="ed-tint-val" id="edTintHueVal">0°</span>
+          </div>
+          <div class="ed-tint-row">
+            <span style="min-width:44px">飽和度</span>
+            <input type="range" id="edTintSat" min="50" max="180" value="100" oninput="edOnTintInput()">
+            <span class="ed-tint-val" id="edTintSatVal">100%</span>
+          </div>
+          <div class="ed-tint-row">
+            <span style="min-width:44px">亮度</span>
+            <input type="range" id="edTintBri" min="75" max="130" value="100" oninput="edOnTintInput()">
+            <span class="ed-tint-val" id="edTintBriVal">100%</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            <button type="button" class="sample-btn" onclick="edAutoElementTint()" style="font-size:0.74rem;padding:4px 10px;border-color:#38bdf8;color:#7dd3fc;">🎨 依屬性自動配色</button>
+            <button type="button" class="sample-btn" onclick="edResetTint()" style="font-size:0.74rem;padding:4px 10px;">↺ 重置原色</button>
+            <label class="sample-btn" style="font-size:0.74rem;padding:4px 10px;border-color:#10b981;color:#6ee7b7;background:rgba(16,185,129,0.12);cursor:pointer;display:inline-flex;align-items:center;gap:4px;">
+              ✂️ 匯入 2×3 圖自動去背切 6 幀
+              <input type="file" id="edSpriteSheetFile" accept="image/*" style="display:none" onchange="edHandleSpriteSheetUpload(this)">
+            </label>
+          </div>
+          <div id="edSliceStatus" class="ed-slice-status"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="ed-section">
+      <div class="ed-section-title">能力值（每項 1~99，總和不超過 300）</div>
+      <div class="radar-editor-wrap">
+        <!-- Radar Chart -->
+        <svg id="edRadarSvg" viewBox="0 0 260 260" width="220" height="220" style="flex-shrink:0;cursor:default;touch-action:none">
+          <defs>
+            <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.05"/>
+            </radialGradient>
+          </defs>
+          <!-- Grid rings -->
+          <g id="edRadarGrid"></g>
+          <!-- Axis lines -->
+          <g id="edRadarAxes"></g>
+          <!-- Filled polygon -->
+          <polygon id="edRadarPoly" fill="url(#radarGrad)" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" opacity="0.9"/>
+          <!-- Drag handles -->
+          <g id="edRadarHandles"></g>
+          <!-- Axis labels -->
+          <g id="edRadarLabels"></g>
+        </svg>
+        <!-- Numeric inputs -->
+        <div class="stat-grid-compact">
+          <div class="stat-cell"><label>STR 力量</label><input type="number" class="ed-input" id="edSTR" min="1" max="99" value="50" oninput="radarSyncFromInputs()"></div>
+          <div class="stat-cell"><label>AGI 敏捷</label><input type="number" class="ed-input" id="edAGI" min="1" max="99" value="50" oninput="radarSyncFromInputs()"></div>
+          <div class="stat-cell"><label>VIT 體質</label><input type="number" class="ed-input" id="edVIT" min="1" max="99" value="50" oninput="radarSyncFromInputs()"></div>
+          <div class="stat-cell"><label>INT 智力</label><input type="number" class="ed-input" id="edINT" min="1" max="99" value="50" oninput="radarSyncFromInputs()"></div>
+          <div class="stat-cell"><label>DEX 靈巧</label><input type="number" class="ed-input" id="edDEX" min="1" max="99" value="25" oninput="radarSyncFromInputs()"></div>
+          <div class="stat-cell"><label>LUK 幸運</label><input type="number" class="ed-input" id="edLUK" min="1" max="99" value="25" oninput="radarSyncFromInputs()"></div>
+        </div>
+      </div>
+      <div class="stat-sum-bar">
+        <span>總和：</span>
+        <span class="stat-sum-val" id="edStatSum">300</span>
+        <span>/ 300</span>
+        <div class="stat-sum-track"><div class="stat-sum-fill" id="edStatFill" style="width:100%;background:#44bb66"></div></div>
+      </div>
+    </div>
+
+    <!-- Passive Skill -->
+    <div class="ed-section">
+      <div class="ed-section-title">被動技能</div>
+      <div class="stat-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+        <div>
+          <label>被動類型</label>
+          <select id="edPassiveType" class="ed-input" onchange="togglePassiveValueInputs()">
+            <option value="none">無</option>
+            <option value="thorns">反彈傷害 (thorns)</option>
+            <option value="crit_bonus">爆擊加成 (crit_bonus)</option>
+            <option value="lifedrain">普攻吸血 (lifedrain)</option>
+            <option value="berserker">背水一戰 (berserker)</option>
+            <option value="regen">自動回復 (regen)</option>
+          </select>
+        </div>
+        <div>
+          <label id="edPassiveValueLabel">效果數值 (%)</label>
+          <input type="number" id="edPassiveValue" class="ed-input" min="1" max="100" value="15">
+        </div>
+        <div>
+          <label>啟動條件</label>
+          <select id="edPassiveCond" class="ed-input">
+            <option value="always">隨時</option>
+            <option value="enemy_hp_pct < 50">敵方 HP &lt; 50%</option>
+            <option value="self_hp_pct < 30">自身 HP &lt; 30%</option>
+            <option value="enemy_frozen">敵方被冰凍</option>
+            <option value="enemy_stunned">敵方被暈眩</option>
+            <option value="enemy_burning">敵方被燃燒</option>
+            <option value="enemy_petrified">敵方被石化</option>
+            <option value="enemy_paralyzed">敵方被麻痺</option>
+            <option value="enemy_casting">敵方吟唱中</option>
+            <option value="self_no_shield">自身無護盾</option>
+            <option value="self_debuffed">自身有負面狀態</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="ed-section">
+      <div class="ed-section-title">技能（最多 3 個）</div>
+      <div id="edSkillsContainer"></div>
+      <button class="add-skill-btn" id="edAddSkillBtn" onclick="edAddSkill()">＋ 新增技能</button>
+    </div>
+
+    <div class="ed-actions">
+      <button class="ed-btn-cancel" onclick="closeEditor()">取消</button>
+      <button class="ed-btn-import" onclick="edImport()">✔ 匯入角色</button>
+    </div>
+  </div>
+</div>
+
+<!-- 8-Fighter Tournament Modal -->
+<div class="modal-backdrop" id="tournamentModal" onclick="if(event.target===this) closeTournamentModal()">
+  <div class="modal-box tourney-modal-box">
+    <div class="modal-title" style="display:flex;align-items:center;justify-content:space-between;">
+      <span>🏆 艾倫米世界 — 8 強自動錦標賽</span>
+      <button class="ed-btn-cancel" style="padding:4px 12px;font-size:0.8rem" onclick="closeTournamentModal()">✕ 關閉</button>
+    </div>
+    <div class="tourney-toolbar">
+      <button class="sample-btn" onclick="tourneyRandomize8()" style="border-color:#a855f7;color:#e9d5ff;background:rgba(168,85,247,0.14);">🎲 隨機抽 8 強</button>
+      <button class="sample-btn" onclick="tourneyStepRound()" style="border-color:#38bdf8;color:#7dd3fc;background:rgba(56,189,248,0.14);">▶️ 逐輪推進</button>
+      <button class="start-btn" onclick="tourneyRunAll()" style="padding:6px 14px;font-size:0.84rem;">⚡ 全部瞬算</button>
+      <button class="clear-btn" onclick="tourneyResetBracket()" style="padding:6px 12px;font-size:0.8rem;">🔄 重置賽程</button>
+      <span style="margin-left:auto;font-size:0.75rem;color:#94a3b8;">💡 每場完賽後皆可點擊「🎬 實況重播」回主舞台重現該場完整戰況</span>
+    </div>
+    <div style="font-size:0.74rem;color:#94a3b8;margin-bottom:6px;">參賽名單（可點擊任一格自由更換角色）：</div>
+    <div id="tourneyRosterStrip" class="tourney-roster-strip"></div>
+    <div id="tourneyBracket" class="tourney-bracket"></div>
+  </div>
+</div>
+
+<script type="module">
+  import init, { run_battle_simulation, run_battle_simulation_with_options, validate_character } from './pkg/battle_engine.js?v=2';
+  let wasmReady = false;
+  init().then(() => {
+    wasmReady = true;
+    console.log('✅ Wasm battle engine v2 loaded');
+  });
+  window.__wasm = {
+    isReady: () => wasmReady,
+    runBattle: (p1, p2, optionsJson) => optionsJson
+      ? run_battle_simulation_with_options(p1, p2, optionsJson)
+      : run_battle_simulation(p1, p2),
+    validate: (json) => validate_character(json),
+  };
+</script>
+<script src="vfx.js?v=4"></script>
+<script src="engine.js?v=12"></script>
+<script src="char-creator.js?v=1"></script>
+<script src="tournament.js?v=2"></script>
+<script>
+function toggleRichVFX(btn) {
+  if (!window.BattleVFX) return;
+  const next = !window.BattleVFX.enabled;
+  window.BattleVFX.setEnabled(next);
+  if (typeof refreshStatusVisuals === 'function') {
+    refreshStatusVisuals('P1');
+    refreshStatusVisuals('P2');
+  }
+  btn.textContent = next ? '✨ 華麗特效' : '✨ 基本特效';
+  btn.style.opacity = next ? '1' : '0.5';
+}
+function toggleAdvancedConfig() {
+  const panel = document.getElementById('advanced-config-panel');
+  const btn = document.getElementById('toggleAdvancedBtn');
+  if (panel.style.display === 'none') {
+    panel.style.display = 'block';
+    btn.innerHTML = '🛠️ 隱藏進階自訂';
+  } else {
+    panel.style.display = 'none';
+    btn.innerHTML = '🛠️ 開啟進階自訂 (貼入 JSON / 編輯)';
+  }
+}
+</script>
+</body>
+</html>

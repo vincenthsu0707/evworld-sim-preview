@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾倫米世界 — 自創角色與對決教學</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Share+Tech+Mono&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+  --font-game: 'Fredoka', 'Noto Sans TC', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  --bg-dark: #06050b;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --border-card: rgba(255, 255, 255, 0.08);
+  
+  --accent-gold: #ffd700;
+  --accent-blue: #38bdf8;
+  --accent-orange: #f97316;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, rgba(30, 27, 75, 0.4) 0%, rgba(15, 12, 30, 0.95) 50%, var(--bg-dark) 100%), url('bg_map.jpg') no-repeat center top;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+  color: #e2e8f0;
+  font-family: var(--font-main);
+  min-height: 100vh;
+  padding: 30px 20px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-card);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid var(--accent-gold);
+  padding-bottom: 2px;
+}
+
+/* Header Section */
+header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+header h1 {
+  font-family: var(--font-game);
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.15));
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* Card Sections */
+.section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 36px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.section-title {
+  font-family: var(--font-game);
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+}
+
+p {
+  margin-bottom: 16px;
+  color: #cbd5e1;
+}
+
+/* Steps Styling */
+.step-item {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.step-item:last-child {
+  margin-bottom: 0;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.step-number {
+  background: linear-gradient(135deg, #e0a96d, var(--accent-gold));
+  color: #000;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: var(--font-game);
+}
+
+.step-title {
+  font-family: var(--font-game);
+  font-size: 1.25rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.code-block {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #88ccff;
+  overflow-x: auto;
+  margin: 12px 0;
+  white-space: pre;
+}
+
+.file-link {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0 4px;
+  color: #e2e8f0;
+}
+
+/* Call to Action */
+.cta-box {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(249, 115, 22, 0.05) 100%);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+.cta-title {
+  font-family: var(--font-game);
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #e0a96d, #ffd700);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #475569;
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Navigation -->
+  <nav class="nav-menu">
+    <a href="index.html" class="nav-link">⚔️ 艾倫米世界 戰場</a>
+    <div class="nav-links">
+      <a href="story.html" class="nav-link">📜 創世故事</a>
+      <a href="guide.html" class="nav-link">📖 戰鬥指南</a>
+      <a href="tutorial.html" class="nav-link active">💡 自創教學</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>自創角色與對決教學</h1>
+    <div class="subtitle">Custom Character Creation & Deployment Guide</div>
+  </header>
+
+  <!-- Concept -->
+  <section class="section">
+    <div class="section-title">💡 運作機制與概念</div>
+    <p>艾倫米世界戰場的核心魅力在於其**「跨平台與開放式載入」**設計。我們的模擬器並不強迫你使用預設角色，而是支援載入任何部署於網際網路上的角色設定頁面（HTML 檔案）或角色組態（JSON 格式）。</p>
+    <p>只要將您的自創角色網頁部署至 **Firebase Hosting** 或 **GitHub Pages** 等靜態網頁空間，就能在模擬器中貼入該網址，召喚出專屬於您的自創英雄進行戰對！</p>
+  </section>
+
+  <!-- Tutorial Steps -->
+  <section class="section">
+    <div class="section-title">🛠️ 步驟教學：創造並召喚你的英雄</div>
+    <div class="region-list">
+
+      <!-- Step 1 -->
+      <div class="step-item">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <h3 class="step-title">建立角色：免 AI 一鍵生成 或 下載 LLM Skill</h3>
+        </div>
+        <p><strong>方式 A（免 AI、零成本）</strong>：在主頁面展開設定 →「開啟進階自訂」→ 點擊「✏️ 編輯」，內建 <strong>🎲 一鍵隨機生成角色</strong>、<strong>26 套多幀動畫外觀＋即時染色</strong>，完全不需任何 AI 工具即可製作專屬 6 動作角色！</p>
+        <p style="margin-top:8px;"><strong>方式 B（搭配自己的 LLM 產生角色立繪與 2×3 動畫圖）</strong>：本專案附帶兩款可下載的 Skill 指令檔，可直接放到您的 AI 工具自訂指令目錄（如 <code>.claude/commands/</code>、<code>.gemini/skills/</code>）或貼入 Gemini / ChatGPT 對話中使用：</p>
+        <p style="margin: 12px 0; display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="elanmi-sprite-skill.md" download style="display:inline-flex;align-items:center;gap:8px;background:rgba(168,85,247,0.16);border:1px solid rgba(192,132,252,0.5);color:#e9d5ff;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9rem;">
+            🎨 下載進階 Skill：角色 JSON ＋ 立繪 ＋ 2×3 六動作生圖（elanmi-sprite-skill.md）
+          </a>
+          <a href="elanmi-char.md" download style="display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;padding:9px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">
+            📥 下載基礎 Skill：純角色 JSON 生成（elanmi-char.md）
+          </a>
+        </p>
+        <p style="font-size:0.88rem;color:#94a3b8;">💡 使用 <code>elanmi-sprite-skill.md</code> 產出 3:2 橫式 2×3 綠幕／洋紅 Sprite Sheet 後，直接在角色編輯器點 <strong>「✂️ 匯入 2×3 圖自動去背切 6 幀」</strong>，瀏覽器會自動去背、消綠邊並切好 6 動作馬上開打！</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-item">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <h3 class="step-title">下載範本並填入角色資料</h3>
+        </div>
+        <p>我們提供一個現成的 JSON 範本，您只需下載後將 AI 生成的角色資料填入即可。</p>
+        <p style="margin: 12px 0; display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="sample-char.html" download style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.3);color:#ffd700;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">
+            📥 下載 HTML 範本（部署到公網 URL 用）
+          </a>
+          <a href="sample-char.json" download style="display:inline-flex;align-items:center;gap:8px;background:rgba(148,163,184,0.08);border:1px solid rgba(148,163,184,0.2);color:#94a3b8;padding:8px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;">
+            📄 下載 JSON 範本（直接貼入編輯器用）
+          </a>
+        </p>
+        <p>用文字編輯器開啟，將 AI 生成的角色資料整個替換進去存檔即可。HTML 範本部署後可透過 URL 載入；JSON 範本可直接貼入模擬器的組態欄位。格式如下：</p>
+        <div class="code-block">{
+  "meta": { "name": "極光龍皇", "race": "dragon", "base_element": "holy", "story": "..." },
+  "stats": { "STR": 30, "AGI": 40, "VIT": 80, "INT": 90, "DEX": 50, "LUK": 10 },
+  "passive": { "type": "regen", "value": 0.02, "condition": "always" },
+  "skills": [
+    { "skill_id": "holy_breath", "name": "極光吐息", "element": "holy", "skill_type": "damage", "base_damage": 350, "cast_time": 500, "cooldown": 3000, "condition": "always" }
+  ]
+}</div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-item">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <h3 class="step-title">將角色檔案部署到公網</h3>
+        </div>
+        <p>模擬器需要透過公開網址讀取角色檔案。以下三種免費方式皆可，選一種即可：</p>
+
+        <p><strong>⭐ 方法 A：GitHub Gist（最快，無需建立 repo）</strong></p>
+        <ol style="margin-left: 24px; margin-bottom: 16px; color:#94a3b8; font-size:0.9rem;">
+          <li>前往 <a href="https://gist.github.com" target="_blank" style="color:#60a5fa">gist.github.com</a>（需登入 GitHub 帳號）。</li>
+          <li>將 <code>sample-char.html</code> 的內容貼入，檔名填 <code>hero.html</code>，選擇 <strong>Create public gist</strong>。</li>
+          <li>建立後點擊右上角 <strong>Raw</strong> 按鈕，複製網址列的 URL。</li>
+          <li>將此 Raw URL 貼入模擬器即可。格式如：<code>https://gist.githubusercontent.com/&lt;user&gt;/&lt;id&gt;/raw/hero.html</code></li>
+        </ol>
+
+        <p><strong>🔹 方法 B：GitHub Pages（適合長期維護角色）</strong></p>
+        <ol style="margin-left: 24px; margin-bottom: 16px; color:#94a3b8; font-size:0.9rem;">
+          <li>在 GitHub 建立一個公開（Public）儲存庫。</li>
+          <li>將您的 <code>hero.html</code> 上傳至該儲存庫。</li>
+          <li>進入 <code>Settings → Pages</code>，來源選 <code>Deploy from a branch → main</code>。</li>
+          <li>等約一分鐘，即可獲得網址：<code>https://&lt;username&gt;.github.io/&lt;repo&gt;/hero.html</code></li>
+        </ol>
+
+        <p><strong>🔹 方法 C：Firebase Hosting（需建立自己的專案）</strong></p>
+        <ol style="margin-left: 24px; color:#94a3b8; font-size:0.9rem;">
+          <li>至 <a href="https://console.firebase.google.com" target="_blank" style="color:#60a5fa">Firebase Console</a> 建立新專案。</li>
+          <li>安裝工具並登入：<code>npm install -g firebase-tools && firebase login</code></li>
+          <li>在存放角色檔案的資料夾執行：<code>firebase init hosting</code>，選擇您剛建立的專案。</li>
+          <li>將 <code>hero.html</code> 放入 public 資料夾，執行 <code>firebase deploy</code>。</li>
+          <li>完成後取得網址：<code>https://&lt;your-project-id&gt;.web.app/hero.html</code></li>
+        </ol>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-item">
+        <div class="step-header">
+          <div class="step-number">4</div>
+          <h3 class="step-title">在艾倫米世界戰場載入對決</h3>
+        </div>
+        <p>召喚您的原創英雄極為簡單：</p>
+        <ol style="margin-left: 24px; color:#94a3b8; font-size:0.9rem;">
+          <li>回到 <a href="index.html" class="file-link">艾倫米世界 戰場</a> 首頁。</li>
+          <li>點擊 <strong>「🛠️ 開啟進階自訂 (貼入 JSON / 編輯)」</strong>。</li>
+          <li>在「艾倫陣營 角色卡 URL」或「米森陣營 角色卡 URL」貼入您剛才獲得的公網網址。</li>
+          <li>按下 Enter 或點擊網頁其他空白處，戰鬥引擎將會自動透過網路連線載入該角色的所有屬性、技能、頭像與故事！</li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-box">
+    <div class="cta-title">開始設計屬於你們的傳奇英雄</div>
+    <div class="btn-group" style="margin-top: 20px;">
+      <a href="index.html" class="btn primary">進入戰場</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    艾倫米世界 劍與魔法的大陸 · 雙神試煉版本 © 2026
+  </footer>
+</div>
+</body>
+</html>

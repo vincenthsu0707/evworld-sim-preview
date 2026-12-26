@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "疾風藤蔓弓手",
+    "race": "plant",
+    "base_element": "wind",
+    "story": "與森林共生的植物弓手，箭矢如同風中藤蔓般連綿不絕。植物族固定減傷使她比外表更耐打，速攻流派的極致。\n藤蔓連綿不絕的風行射手，極致的攻速與爆擊流。\n[被動技能：爆擊加成 (隨時)]",
+    "image_url": "avatars/plant_f_archer.png",
+    "image_url_full": "avatars/plant_f_archer_full.png",
+    "sprites": {
+      "idle": "sprites/plant_female_archer/idle.png",
+      "cast": "sprites/plant_female_archer/cast.png",
+      "attack": "sprites/plant_female_archer/attack.png",
+      "hit": "sprites/plant_female_archer/hit.png",
+      "ko": "sprites/plant_female_archer/ko.png",
+      "victory": "sprites/plant_female_archer/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 40,
+    "AGI": 90,
+    "VIT": 20,
+    "INT": 15,
+    "DEX": 95,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "vine_volley",
+      "name": "藤蔓箭雨",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 300,
+      "cast_time": 100,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "wind_pierce",
+      "name": "疾風穿刺",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 300,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "gale_snipe",
+      "name": "颶風狙擊",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 500,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.35,
+    "condition": "always"
+  }
+}

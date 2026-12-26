@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "name": "翠葉精靈師",
+    "race": "plant",
+    "base_element": "wind",
+    "story": "與森林之風共鳴的精靈法師，能呼喚颶風與治癒之光。植物天賦自動回血讓人在戰場上持久作戰。\n呼喚風與治癒之光，提供常駐持續回血。\n[被動技能：自動回復 (隨時)]",
+    "image_url": "avatars/plant_f_magic.png",
+    "sprites": {
+      "idle": "sprites/plant_female_magic/idle.png",
+      "cast": "sprites/plant_female_magic/cast.png",
+      "attack": "sprites/plant_female_magic/attack.png",
+      "hit": "sprites/plant_female_magic/hit.png",
+      "ko": "sprites/plant_female_magic/ko.png",
+      "victory": "sprites/plant_female_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 20,
+    "AGI": 50,
+    "VIT": 35,
+    "INT": 95,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "leaf_gale",
+      "name": "翠葉颶風",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 270,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "fairy_dance",
+      "name": "精靈之舞",
+      "element": "wind",
+      "skill_type": "heal",
+      "base_heal": 450,
+      "cast_time": 600,
+      "cooldown": 6000,
+      "condition": "self_hp_pct < 30"
+    },
+    {
+      "skill_id": "storm_eye",
+      "name": "暴風之眼",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "regen",
+    "value": 0.01,
+    "condition": "always"
+  }
+}

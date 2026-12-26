@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>烈焰劍士 - 角色專屬網頁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #ff4444;
+      --glow-color: rgba(255, 68, 68, 0.4);
+      --text-glow: #ff6666;
+      --bg-color: #060b13;
+      --card-bg: #0d1522;
+      --border-color: #1a2536;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: #e2e8f0;
+      font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .back-link {
+      align-self: flex-start;
+      max-width: 900px;
+      margin: 0 auto 20px;
+      width: 100%;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      color: #77aaff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .back-btn:hover {
+      color: #99ccff;
+      transform: translateX(-4px);
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 3px solid var(--primary-color);
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px var(--glow-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header block */
+    .header {
+      padding: 40px 30px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      background: linear-gradient(135deg, rgba(13, 21, 34, 0.9) 0%, rgba(6, 11, 19, 0.8) 100%);
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+      }
+    }
+
+    .avatar-wrapper {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 0 15px var(--glow-color);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #141f2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .header-info {
+      flex-grow: 1;
+    }
+
+    .role-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 10px var(--text-glow);
+    }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .badges {
+        justify-content: center;
+      }
+    }
+
+    .badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .badge.race {
+      background: #1e293b;
+      color: #94a3b8;
+    }
+
+    .badge.element {
+      background: rgba(255,255,255,0.05);
+      border-color: var(--primary-color);
+      color: var(--text-glow);
+      box-shadow: inset 0 0 5px var(--glow-color);
+    }
+
+    /* Story Block */
+    .story-banner {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 20px 30px;
+      font-size: 0.88rem;
+      color: #a0aec0;
+      line-height: 1.7;
+      font-style: italic;
+      border-bottom: 1px solid var(--border-color);
+      white-space: pre-wrap;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Grid Layout */
+    .main-grid {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 18px;
+      border-left: 4px solid var(--primary-color);
+      padding-left: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Stats bar rendering */
+    .stats-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .stat-label {
+      width: 45px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-progress-bg {
+      flex-grow: 1;
+      height: 10px;
+      background: #152233;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .stat-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-color) 0%, var(--text-glow) 100%);
+      border-radius: 5px;
+      box-shadow: 0 0 8px var(--glow-color);
+    }
+
+    .stat-value {
+      width: 35px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    /* Derived Stats Box */
+    .derived-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .derived-card {
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .derived-key {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .derived-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Passive Highlight Box */
+    .passive-box {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, rgba(255, 170, 0, 0.08) 0%, rgba(255, 170, 0, 0.02) 100%);
+      border: 1.5px solid #ffaa00;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(255, 170, 0, 0.05);
+    }
+
+    .passive-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffaa00;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .passive-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .passive-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .passive-cond {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(255, 170, 0, 0.15);
+      color: #ffaa00;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* Skills Grid */
+    .skills-section {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--border-color);
+      padding-top: 30px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card {
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .skill-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .skill-meta {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .skill-power {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .skill-cond {
+      display: inline-block;
+      font-size: 0.7rem;
+      color: #94a3b8;
+      background: #1e293b;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* Footer styling */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.75rem;
+      color: #4a5568;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="back-link">
+    <a href="../index.html" class="back-btn">← 返回模擬器主頁</a>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="avatar-wrapper">
+        <img src="../avatars/humanoid_attack.png" alt="烈">
+      </div>
+      <div class="header-info">
+        <h2 class="role-name">烈焰劍士</h2>
+        <div class="badges">
+          <span class="badge race">人類</span>
+          <span class="badge element">🔥 fire</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story Banner -->
+    <div class="story-banner">以劍引火的人類戰士，速度與力量的完美融合。爆擊時觸發「看穿」天賦，令對手招式破功。
+攻速與爆擊的平砍流戰士，增加爆傷相得益彰。
+[被動技能：爆擊加成 (隨時)]</div>
+
+    <div class="main-grid">
+      <!-- Left Panel: Stats -->
+      <div>
+        <h3 class="panel-title">六維素質</h3>
+        <div class="stats-container">
+          
+            <div class="stat-row">
+              <span class="stat-label">STR</span>
+              <div class="stat-progress-bg">
+                <div class="stat-progress-fill" style="width: 90%"></div>
+              </div>
+              <span class="stat-value">90</span>
+            </div>
+          
+            <div class="stat-row">
+              <span class="stat-label">AGI</span>
+              <div class="stat-progress-bg">
+                <div class="stat-progress-fill" style="width: 75%"></div>
+              </div>
+              <span class="stat-value">75</span>
+            </div>
+          
+            <div class="stat-row">
+              <span class="stat-label">VIT</span>
+              <div class="stat-progress-bg">
+                <div class="stat-progress-fill" style="width: 20%"></div>
+              </div>
+              <span class="stat-value">20</span>
+            </div>
+          
+            <div class="stat-row">
+              <span class="stat-label">INT</span>
+              <div class="stat-progress-bg">
+                <div class="stat-progress-fill" style="width: 10%"></div>
+              </div>
+              <span class="stat-value">10</span>
+            </div>
+          
+            <div class="stat-row">
+              <span class="stat-label">DEX</span>
+              <div class="stat-progress-bg">
+                <div class="stat-progress-fill" style="width: 65%"></div>
+              </div>
+              <span class="stat-value">65</span>
+            </div>
+          
+            <div class="stat-row">
+              <span class="stat-label">LUK</span>
+              <div class="stat-progress-bg">
+                <div class="stat-progress-fill" style="width: 40%"></div>
+              </div>
+              <span class="stat-value">40</span>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- Right Panel: Derived stats -->
+      <div>
+        <h3 class="panel-title">衍生屬性</h3>
+        <div class="derived-grid">
+          <div class="derived-card">
+            <div class="derived-key">MAX HP</div>
+            <div class="derived-val">1400</div>
+          </div>
+          <div class="derived-card">
+            <div class="derived-key">攻擊間隔</div>
+            <div class="derived-val">875ms</div>
+          </div>
+          <div class="derived-card">
+            <div class="derived-key">Base ATK</div>
+            <div class="derived-val">450</div>
+          </div>
+          <div class="derived-card">
+            <div class="derived-key">物理減傷</div>
+            <div class="derived-val">16.7%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlight Passive Block if exists -->
+      
+        <div class="passive-box">
+          <div class="passive-title">被動技能</div>
+          <div class="passive-content">
+            <div class="passive-name">爆擊加成</div>
+            <div class="passive-desc">🎯 爆擊傷害加成 +35%</div>
+            <div class="passive-cond">常駐</div>
+          </div>
+        </div>
+      
+
+      <!-- Bottom Panel: Skills -->
+      <div class="skills-section">
+        <h3 class="panel-title">主動技能</h3>
+        <div class="skills-grid">
+          
+        <div class="skill-card">
+          <div class="skill-name">炎爆衝擊</div>
+          <div class="skill-meta">🔥 fire · CD 4000ms</div>
+          <div class="skill-power">⚔️ 350 傷害</div>
+          <div class="skill-cond">常駐</div>
+        </div>
+      
+        <div class="skill-card">
+          <div class="skill-name">烈焰斬</div>
+          <div class="skill-meta">🔥 fire · CD 5000ms</div>
+          <div class="skill-power">⚔️ 480 傷害</div>
+          <div class="skill-cond">常駐</div>
+        </div>
+      
+        <div class="skill-card">
+          <div class="skill-name">焚炎裂斬</div>
+          <div class="skill-meta">🔥 fire · CD 7000ms</div>
+          <div class="skill-power">⚔️ 700 傷害</div>
+          <div class="skill-cond">敵方 HP < 50%</div>
+        </div>
+      
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Elanmi World Characters © 2026
+  </div>
+
+  <!-- character-data element containing raw JSON for loading -->
+  <script id="character-data" type="application/json">
+{
+  "meta": {
+    "name": "烈焰劍士",
+    "race": "humanoid",
+    "base_element": "fire",
+    "story": "以劍引火的人類戰士，速度與力量的完美融合。爆擊時觸發「看穿」天賦，令對手招式破功。\n攻速與爆擊的平砍流戰士，增加爆傷相得益彰。\n[被動技能：爆擊加成 (隨時)]",
+    "image_url": "avatars/humanoid_attack.png",
+    "sprites": {
+      "idle": "sprites/humanoid_attack/idle.png",
+      "cast": "sprites/humanoid_attack/cast.png",
+      "attack": "sprites/humanoid_attack/attack.png",
+      "hit": "sprites/humanoid_attack/hit.png",
+      "ko": "sprites/humanoid_attack/ko.png",
+      "victory": "sprites/humanoid_attack/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 90,
+    "AGI": 75,
+    "VIT": 20,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "flame_strike",
+      "name": "炎爆衝擊",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 300,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "blaze_slash",
+      "name": "烈焰斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 500,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "inferno_split",
+      "name": "焚炎裂斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 800,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.35,
+    "condition": "always"
+  }
+}
+</script>
+
+</body>
+</html>

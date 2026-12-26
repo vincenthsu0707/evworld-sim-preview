@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "name": "冥骨女巫",
+    "race": "undead",
+    "base_element": "shadow",
+    "story": "在死亡邊界徘徊的神秘女巫，以靈魂汲取延續生命。不死族殘血天賦讓她在瀕死之際爆發出最強術法。\n在生死邊界徘徊的女巫，瀕死爆發。\n[被動技能：背水一戰 (自身 HP < 30%)]",
+    "image_url": "avatars/undead_f_magic.png",
+    "image_url_full": "avatars/undead_female_magic_full.png",
+    "sprites": {
+      "idle": "sprites/undead_female_magic/idle.png",
+      "cast": "sprites/undead_female_magic/cast.png",
+      "attack": "sprites/undead_female_magic/attack.png",
+      "hit": "sprites/undead_female_magic/hit.png",
+      "ko": "sprites/undead_female_magic/ko.png",
+      "victory": "sprites/undead_female_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 15,
+    "AGI": 50,
+    "VIT": 40,
+    "INT": 95,
+    "DEX": 60,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "soul_siphon",
+      "name": "靈魂汲取",
+      "element": "shadow",
+      "skill_type": "lifesteal",
+      "base_damage": 240,
+      "lifesteal_pct": 0.4,
+      "cast_time": 300,
+      "cooldown": 3000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "necro_blast",
+      "name": "死靈衝擊",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "hell_summon",
+      "name": "冥府召喚",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "berserker",
+    "value": 0.4,
+    "condition": "self_hp_pct < 30"
+  }
+}

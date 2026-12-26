@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "name": "聖炎女魔導士",
+    "race": "humanoid",
+    "base_element": "holy",
+    "story": "神殿選定的聖炎使者，以聖光與烈火雙重力量淨化黑暗。人類天賦「看穿」讓她能識破任何防禦漏洞。\n雙重力量的聖炎祭司，在瀕死時聖光全力救治。\n[被動技能：自動回復 (自身 HP < 30%)]",
+    "image_url": "avatars/humanoid_f_magic.png",
+    "image_url_full": "avatars/humanoid_female_magic_full.png",
+    "sprites": {
+      "idle": "sprites/humanoid_female_magic/idle.png",
+      "cast": "sprites/humanoid_female_magic/cast.png",
+      "attack": "sprites/humanoid_female_magic/attack.png",
+      "hit": "sprites/humanoid_female_magic/hit.png",
+      "ko": "sprites/humanoid_female_magic/ko.png",
+      "victory": "sprites/humanoid_female_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 20,
+    "AGI": 50,
+    "VIT": 35,
+    "INT": 95,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "holy_arrow",
+      "name": "聖光箭",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 270,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "flame_burst_f",
+      "name": "炎爆術",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "divine_flame",
+      "name": "神罰業火",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "regen",
+    "value": 0.025,
+    "condition": "self_hp_pct < 30"
+  }
+}

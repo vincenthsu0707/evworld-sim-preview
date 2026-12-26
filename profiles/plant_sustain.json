@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "name": "古樹靈",
+    "race": "plant",
+    "base_element": "earth",
+    "story": "千年古樹化身的守護靈。植物自動回血、大地回春、根系護盾三重回復疊加，是戰場上最難撼動的永恆存在。\n萬年守護靈，多重回復疊加，提供最穩固的生存力。\n[被動技能：自動回復 (隨時)]",
+    "image_url": "avatars/plant_sustain.png",
+    "image_url_full": "avatars/plant_sustain_full.png",
+    "sprites": {
+      "idle": "sprites/plant_sustain/idle.png",
+      "cast": "sprites/plant_sustain/cast.png",
+      "attack": "sprites/plant_sustain/attack.png",
+      "hit": "sprites/plant_sustain/hit.png",
+      "ko": "sprites/plant_sustain/ko.png",
+      "victory": "sprites/plant_sustain/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 45,
+    "AGI": 35,
+    "VIT": 90,
+    "INT": 50,
+    "DEX": 45,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "root_shield",
+      "name": "根系護盾",
+      "element": "earth",
+      "skill_type": "shield",
+      "base_shield": 700,
+      "shield_duration": 15,
+      "cast_time": 500,
+      "cooldown": 10000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "trunk_smash",
+      "name": "樹幹衝擊",
+      "element": "earth",
+      "skill_type": "damage",
+      "base_damage": 300,
+      "cast_time": 400,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "spring_heal",
+      "name": "大地回春",
+      "element": "earth",
+      "skill_type": "heal",
+      "base_heal": 600,
+      "cast_time": 800,
+      "cooldown": 8000,
+      "condition": "self_hp_pct < 30"
+    }
+  ],
+  "passive": {
+    "type": "regen",
+    "value": 0.015,
+    "condition": "always"
+  }
+}

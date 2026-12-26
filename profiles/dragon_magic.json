@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "name": "炎龍術士",
+    "race": "dragon",
+    "base_element": "fire",
+    "story": "古龍血脈覺醒的魔法師，以業火之力焚盡一切阻礙。龍族全免傷被動補足低體質，逆鱗天賦讓後期爆發倍增。在瀕死狀態下（HP < 30%）會觸發「背水一戰」，使魔法威力額外提升 40%！",
+    "image_url": "avatars/dragon_magic.png",
+    "sprites": {
+      "idle": "sprites/dragon_magic/idle.png",
+      "cast": "sprites/dragon_magic/cast.png",
+      "attack": "sprites/dragon_magic/attack.png",
+      "hit": "sprites/dragon_magic/hit.png",
+      "ko": "sprites/dragon_magic/ko.png",
+      "victory": "sprites/dragon_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 20,
+    "AGI": 50,
+    "VIT": 35,
+    "INT": 95,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "flame_burst",
+      "name": "焰爆術",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 280,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "dragon_flame",
+      "name": "龍炎衝擊",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "inferno_nova",
+      "name": "業炎爆發",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 960,
+      "cast_time": 1500,
+      "cooldown": 9000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "berserker",
+    "value": 0.4,
+    "condition": "self_hp_pct < 30"
+  }
+}

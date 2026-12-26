@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "冰龍護衛",
+    "race": "dragon",
+    "base_element": "water",
+    "story": "以堅冰護甲防禦一切的龍族守衛。龍族全免傷被動加冰鱗護盾雙重防禦，讓每一滴血都珍貴無比。冰反機制使其隨時獲得 25% 的反彈傷害效果！",
+    "image_url": "avatars/dragon_sustain.png",
+    "sprites": {
+      "idle": "sprites/dragon_sustain/idle.png",
+      "cast": "sprites/dragon_sustain/cast.png",
+      "attack": "sprites/dragon_sustain/attack.png",
+      "hit": "sprites/dragon_sustain/hit.png",
+      "ko": "sprites/dragon_sustain/ko.png",
+      "victory": "sprites/dragon_sustain/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 45,
+    "AGI": 35,
+    "VIT": 90,
+    "INT": 50,
+    "DEX": 45,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "ice_scale",
+      "name": "冰鱗護盾",
+      "element": "water",
+      "skill_type": "shield",
+      "base_shield": 700,
+      "shield_duration": 15,
+      "cast_time": 500,
+      "cooldown": 10000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "frost_breath",
+      "name": "龍息冰錐",
+      "element": "water",
+      "skill_type": "damage",
+      "base_damage": 280,
+      "cast_time": 400,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "cryo_heal",
+      "name": "寒流治癒",
+      "element": "water",
+      "skill_type": "heal",
+      "base_heal": 500,
+      "cast_time": 700,
+      "cooldown": 8000,
+      "condition": "self_hp_pct < 30"
+    }
+  ],
+  "passive": {
+    "type": "thorns",
+    "value": 0.25,
+    "condition": "always"
+  }
+}

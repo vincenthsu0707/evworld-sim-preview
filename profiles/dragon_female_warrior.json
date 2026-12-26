@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "龍族女騎士",
+    "race": "dragon",
+    "base_element": "earth",
+    "story": "身披龍鱗鎧甲的女性騎士，以大地之力震碎敵陣。龍族全免傷天賦加上高體質，攻守兼備是她最大的優勢。厚重的龍鱗更為她帶來常駐 20% 反彈傷害的效果！",
+    "image_url": "avatars/dragon_f_warrior.png",
+    "image_url_full": "avatars/dragon_female_warrior_full.png",
+    "sprites": {
+      "idle": "sprites/dragon_female_warrior/idle.png",
+      "cast": "sprites/dragon_female_warrior/cast.png",
+      "attack": "sprites/dragon_female_warrior/attack.png",
+      "hit": "sprites/dragon_female_warrior/hit.png",
+      "ko": "sprites/dragon_female_warrior/ko.png",
+      "victory": "sprites/dragon_female_warrior/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 85,
+    "AGI": 60,
+    "VIT": 50,
+    "INT": 20,
+    "DEX": 55,
+    "LUK": 30
+  },
+  "skills": [
+    {
+      "skill_id": "dragon_quake",
+      "name": "龍爪碎地",
+      "element": "earth",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 300,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "earth_split",
+      "name": "大地震裂",
+      "element": "earth",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 500,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "dragon_break",
+      "name": "龍威衝破",
+      "element": "earth",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "thorns",
+    "value": 0.2,
+    "condition": "always"
+  }
+}

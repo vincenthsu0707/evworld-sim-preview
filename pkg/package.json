@@ -1,0 +1,15 @@
+{
+  "name": "battle-engine",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "battle_engine_bg.wasm",
+    "battle_engine.js",
+    "battle_engine.d.ts"
+  ],
+  "main": "battle_engine.js",
+  "types": "battle_engine.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

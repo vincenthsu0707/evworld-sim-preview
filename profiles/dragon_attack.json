@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "name": "疾風龍牙士",
+    "race": "dragon",
+    "base_element": "wind",
+    "story": "以龍爪撕裂風之壁壘的戰士。龍族逆鱗天賦在承受爆擊後反擊更猛，讓對手越強攻越危險。\n利爪撕裂敵陣，針對殘血敵人進行毀滅打擊。\n[被動技能：爆擊加成 (敵方 HP < 50%)]",
+    "image_url": "avatars/dragon_attack.png",
+    "sprites": {
+      "idle": "sprites/dragon_attack/idle.png",
+      "cast": "sprites/dragon_attack/cast.png",
+      "attack": "sprites/dragon_attack/attack.png",
+      "hit": "sprites/dragon_attack/hit.png",
+      "ko": "sprites/dragon_attack/ko.png",
+      "victory": "sprites/dragon_attack/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 90,
+    "AGI": 75,
+    "VIT": 20,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "dragon_claw",
+      "name": "龍爪疾擊",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 330,
+      "cast_time": 100,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "fang_slash",
+      "name": "龍牙連斬",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 400,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "storm_charge",
+      "name": "龍捲衝鋒",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.45,
+    "condition": "enemy_hp_pct < 50"
+  }
+}

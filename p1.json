@@ -1,0 +1,52 @@
+{
+  "$schema": "https://sim-engine.io/schemas/v1/character.json",
+  "meta": {
+    "name": "符文騎士_V",
+    "race": "humanoid",
+    "base_element": "fire",
+    "image_url": "/p1_avatar.png",
+    "story": "以火之符文強化雙手重劍的騎士，能施展狂暴的聖印之刃。\n爆擊加成能在他發動幸運之刃與烈炎斬時爆發出極致傷害。\n[被動技能：爆擊加成 (敵方 HP < 50%)]"
+  },
+  "stats": {
+    "STR": 85,
+    "AGI": 70,
+    "VIT": 45,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 25
+  },
+  "skills": [
+    {
+      "skill_id": "flame_slash",
+      "name": "烈焰斬",
+      "element": "fire",
+      "base_damage": 420,
+      "cast_time": 600,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "ignite_burst",
+      "name": "爆炎衝擊",
+      "element": "fire",
+      "base_damage": 550,
+      "cast_time": 1000,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    },
+    {
+      "skill_id": "lucky_strike",
+      "name": "命運之刃",
+      "element": "neutral",
+      "base_damage": 300,
+      "cast_time": 0,
+      "cooldown": 5000,
+      "condition": "self_hp_pct < 30"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.35,
+    "condition": "enemy_hp_pct < 50"
+  }
+}

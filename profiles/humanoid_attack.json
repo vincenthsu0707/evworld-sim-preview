@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "name": "烈焰劍士",
+    "race": "humanoid",
+    "base_element": "fire",
+    "story": "以劍引火的人類戰士，速度與力量的完美融合。爆擊時觸發「看穿」天賦，令對手招式破功。\n攻速與爆擊的平砍流戰士，增加爆傷相得益彰。\n[被動技能：爆擊加成 (隨時)]",
+    "image_url": "avatars/humanoid_attack.png",
+    "sprites": {
+      "idle": "sprites/humanoid_attack/idle.png",
+      "cast": "sprites/humanoid_attack/cast.png",
+      "attack": "sprites/humanoid_attack/attack.png",
+      "hit": "sprites/humanoid_attack/hit.png",
+      "ko": "sprites/humanoid_attack/ko.png",
+      "victory": "sprites/humanoid_attack/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 90,
+    "AGI": 75,
+    "VIT": 20,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "flame_strike",
+      "name": "炎爆衝擊",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 300,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "blaze_slash",
+      "name": "烈焰斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 500,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "inferno_split",
+      "name": "焚炎裂斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 800,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.35,
+    "condition": "always"
+  }
+}

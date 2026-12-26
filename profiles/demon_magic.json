@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "name": "暗影巫師",
+    "race": "demon",
+    "base_element": "shadow",
+    "story": "以黑暗魔法縱橫沙場的惡魔術師。惡魔被動吸血讓魔法師也能持久作戰，每一道魔咒都是索命符。\n黑暗魔法術師，後期高 INT 咒術爆發。\n[被動技能：爆擊加成 (敵方 HP < 50%)]",
+    "image_url": "avatars/demon_magic.png",
+    "sprites": {
+      "idle": "sprites/demon_magic/idle.png",
+      "cast": "sprites/demon_magic/cast.png",
+      "attack": "sprites/demon_magic/attack.png",
+      "hit": "sprites/demon_magic/hit.png",
+      "ko": "sprites/demon_magic/ko.png",
+      "victory": "sprites/demon_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 20,
+    "AGI": 50,
+    "VIT": 35,
+    "INT": 95,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "shadow_curse",
+      "name": "暗影詛咒",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 260,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "dark_nova",
+      "name": "黑暗新星",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "void_collapse",
+      "name": "虛空崩滅",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.35,
+    "condition": "enemy_hp_pct < 50"
+  }
+}

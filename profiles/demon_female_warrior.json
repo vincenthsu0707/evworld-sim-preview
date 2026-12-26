@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "魔焰女戰士",
+    "race": "demon",
+    "base_element": "fire",
+    "story": "地獄鍛造的惡魔女將，以炎刃劈開一切阻礙。惡魔天賦吸血加上強悍攻勢，讓她在持久戰中越打越猛。\n炎刃狂攻女將，高攻速疊加吸血（合計 13%）越打越猛。\n[被動技能：普攻吸血 (隨時)]",
+    "image_url": "avatars/demon_f_warrior.png",
+    "image_url_full": "avatars/demon_female_warrior_full.png",
+    "sprites": {
+      "idle": "sprites/demon_female_warrior/idle.png",
+      "cast": "sprites/demon_female_warrior/cast.png",
+      "attack": "sprites/demon_female_warrior/attack.png",
+      "hit": "sprites/demon_female_warrior/hit.png",
+      "ko": "sprites/demon_female_warrior/ko.png",
+      "victory": "sprites/demon_female_warrior/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 85,
+    "AGI": 65,
+    "VIT": 30,
+    "INT": 20,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "flame_cleave",
+      "name": "魔焰劈斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 300,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "hell_thrust",
+      "name": "地獄突刺",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 500,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "doom_slash",
+      "name": "末日烈斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "lifedrain",
+    "value": 0.08,
+    "condition": "always"
+  }
+}

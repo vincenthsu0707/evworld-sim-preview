@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "殺意豪鬼",
+    "race": "humanoid",
+    "base_element": "neutral",
+    "story": "捨棄人性、沉淪殺意波動的格鬥惡鬼。以一擊必殺的瞬獄殺終結一切，從不留手。\n追求斬殺與一擊必殺，對殘血對手造成致命爆傷。\n[被動技能：爆擊加成 (敵方 HP < 50%)]",
+    "image_url": "avatars/humanoid_akuma.png",
+    "image_url_full": "avatars/humanoid_akuma_full.png",
+    "sprites": {
+      "idle": "sprites/humanoid_akuma/idle.png",
+      "cast": "sprites/humanoid_akuma/cast.png",
+      "attack": "sprites/humanoid_akuma/attack.png",
+      "hit": "sprites/humanoid_akuma/hit.png",
+      "ko": "sprites/humanoid_akuma/ko.png",
+      "victory": "sprites/humanoid_akuma/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 95,
+    "AGI": 85,
+    "VIT": 15,
+    "INT": 5,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "hadouken",
+      "name": "波動拳",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 420,
+      "cast_time": 100,
+      "cooldown": 3000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "shoryuken",
+      "name": "昇龍拳",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 560,
+      "cast_time": 200,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "shun_goku_satsu",
+      "name": "瞬獄殺",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 980,
+      "cast_time": 500,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.5,
+    "condition": "enemy_hp_pct < 50"
+  }
+}

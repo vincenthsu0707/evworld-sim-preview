@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "name": "岩壁守護者",
+    "race": "humanoid",
+    "base_element": "earth",
+    "story": "人類中最堅韌的守護者，以大地之力鑄就無堅不摧的防線。高體質加護盾，幾乎是戰場上的永恆存在。\n人類最堅韌的重裝守護者，以盾牌反彈物理與魔法傷害。\n[被動技能：反彈傷害 (隨時)]",
+    "image_url": "avatars/humanoid_sustain.png",
+    "image_url_full": "avatars/humanoid_sustain_full.png",
+    "sprites": {
+      "idle": "sprites/humanoid_sustain/idle.png",
+      "cast": "sprites/humanoid_sustain/cast.png",
+      "attack": "sprites/humanoid_sustain/attack.png",
+      "hit": "sprites/humanoid_sustain/hit.png",
+      "ko": "sprites/humanoid_sustain/ko.png",
+      "victory": "sprites/humanoid_sustain/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 45,
+    "AGI": 35,
+    "VIT": 90,
+    "INT": 50,
+    "DEX": 45,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "stone_wall",
+      "name": "石壁護盾",
+      "element": "earth",
+      "skill_type": "shield",
+      "base_shield": 600,
+      "shield_duration": 12,
+      "cast_time": 400,
+      "cooldown": 9000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "rock_smash",
+      "name": "岩石擊",
+      "element": "earth",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 500,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "earth_mend",
+      "name": "大地治癒",
+      "element": "earth",
+      "skill_type": "heal",
+      "base_heal": 500,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "self_hp_pct < 30"
+    }
+  ],
+  "passive": {
+    "type": "thorns",
+    "value": 0.2,
+    "condition": "always"
+  }
+}

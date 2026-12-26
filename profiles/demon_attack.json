@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "name": "炎鬼武士",
+    "race": "demon",
+    "base_element": "fire",
+    "story": "地獄烈焰淬鍊的惡魔戰士，以火焰與爪牙橫掃戰場。惡魔天賦吸血讓每一擊都是補給，打得越久越強。\n平砍流惡魔戰士，吸血與惡魔天賦加法疊加至 15% 達到極致。\n[被動技能：普攻吸血 (隨時)]",
+    "image_url": "avatars/demon_attack.png",
+    "sprites": {
+      "idle": "sprites/demon_attack/idle.png",
+      "cast": "sprites/demon_attack/cast.png",
+      "attack": "sprites/demon_attack/attack.png",
+      "hit": "sprites/demon_attack/hit.png",
+      "ko": "sprites/demon_attack/ko.png",
+      "victory": "sprites/demon_attack/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 90,
+    "AGI": 75,
+    "VIT": 20,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "fire_claw",
+      "name": "火焰爪擊",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 200,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "hell_charge",
+      "name": "地獄衝鋒",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 400,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "inferno_fang",
+      "name": "炎獄斬",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "lifedrain",
+    "value": 0.1,
+    "condition": "always"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "name": "聖光魔導士",
+    "race": "humanoid",
+    "base_element": "holy",
+    "story": "承繼神殿之光的魔法師，以聖光焚盡一切邪惡。人類天賦「看穿」能識破對手技能弱點，令敵人難以施展。\n神殿光系法師，具備持續聖光回血的續航力。\n[被動技能：自動回復 (隨時)]",
+    "image_url": "avatars/humanoid_magic.png",
+    "image_url_full": "avatars/humanoid_magic_full.png",
+    "sprites": {
+      "idle": "sprites/humanoid_magic/idle.png",
+      "cast": "sprites/humanoid_magic/cast.png",
+      "attack": "sprites/humanoid_magic/attack.png",
+      "hit": "sprites/humanoid_magic/hit.png",
+      "ko": "sprites/humanoid_magic/ko.png",
+      "victory": "sprites/humanoid_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 20,
+    "AGI": 50,
+    "VIT": 35,
+    "INT": 95,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "holy_bolt",
+      "name": "聖光衝擊",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 280,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "holy_nova",
+      "name": "聖光術",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "divine_judge",
+      "name": "神聖審判",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "regen",
+    "value": 0.015,
+    "condition": "always"
+  }
+}

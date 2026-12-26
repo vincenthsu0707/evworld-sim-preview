@@ -1,0 +1,53 @@
+{
+  "$schema": "https://sim-engine.io/schemas/v1/character.json",
+  "meta": {
+    "name": "暗影刺客",
+    "race": "demon",
+    "base_element": "shadow",
+    "image_url": "/p2_avatar.png",
+    "story": "潛伏於虛空之中的暗影殺手，每一擊都伴隨著致命的利爪。\n普攻吸血能讓他在虛空閃現與暗影刺殺的殘局中提供強悍續航。\n[被動技能：普攻吸血 (自身 HP < 30%)]"
+  },
+  "stats": {
+    "STR": 55,
+    "AGI": 90,
+    "VIT": 30,
+    "INT": 50,
+    "DEX": 55,
+    "LUK": 20
+  },
+  "skills": [
+    {
+      "skill_id": "shadow_stab",
+      "name": "暗影刺殺",
+      "element": "shadow",
+      "base_damage": 380,
+      "cast_time": 200,
+      "cooldown": 3500,
+      "condition": "always"
+    },
+    {
+      "skill_id": "dark_nova",
+      "name": "黑暗新星",
+      "element": "shadow",
+      "base_damage": 0,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    },
+    {
+      "skill_id": "void_escape",
+      "name": "虛空閃現",
+      "element": "shadow",
+      "base_damage": 200,
+      "cast_time": 0,
+      "cooldown": 6000,
+      "condition": "self_hp_pct < 30"
+    }
+  ],
+  "passive": {
+    "type": "lifedrain",
+    "value": 0.15,
+    "condition": "self_hp_pct < 30"
+  }
+}

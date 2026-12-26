@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "name": "我的角色",
+    "race": "humanoid",
+    "base_element": "fire",
+    "story": "在此填入角色背景故事，上限 60 字。",
+    "image_url": ""
+  },
+  "stats": {
+    "STR": 70,
+    "AGI": 60,
+    "VIT": 50,
+    "INT": 40,
+    "DEX": 50,
+    "LUK": 30
+  },
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.30,
+    "condition": "always"
+  },
+  "skills": [
+    {
+      "skill_id": "skill_1",
+      "name": "技能一",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 360,
+      "cast_time": 300,
+      "cooldown": 3000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "skill_2",
+      "name": "技能二",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 500,
+      "cooldown": 4000,
+      "condition": "enemy_hp_pct < 50"
+    },
+    {
+      "skill_id": "skill_3",
+      "name": "技能三",
+      "element": "fire",
+      "skill_type": "damage",
+      "base_damage": 600,
+      "cast_time": 700,
+      "cooldown": 5000,
+      "condition": "self_hp_pct < 30"
+    }
+  ]
+}

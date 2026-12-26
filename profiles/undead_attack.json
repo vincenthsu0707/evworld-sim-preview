@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "骸骨騎士",
+    "race": "undead",
+    "base_element": "neutral",
+    "story": "由古代骨骸組成的無畏騎士。殘血時不死族天賦發動，攻擊力隨傷勢增強，越打越猛是最可怕的對手。\n傷勢越重反擊越猛，搭配殘血天賦，瀕死時爆發出極高物理傷害。\n[被動技能：背水一戰 (自身 HP < 30%)]",
+    "image_url": "avatars/undead_attack.png",
+    "image_url_full": "avatars/undead_attack_full.png",
+    "sprites": {
+      "idle": "sprites/undead_attack/idle.png",
+      "cast": "sprites/undead_attack/cast.png",
+      "attack": "sprites/undead_attack/attack.png",
+      "hit": "sprites/undead_attack/hit.png",
+      "ko": "sprites/undead_attack/ko.png",
+      "victory": "sprites/undead_attack/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 90,
+    "AGI": 75,
+    "VIT": 20,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "bone_slash",
+      "name": "骨刃衝擊",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 200,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "death_thrust",
+      "name": "死亡突刺",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 400,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "bone_burst",
+      "name": "骸骨爆裂",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "berserker",
+    "value": 0.4,
+    "condition": "self_hp_pct < 30"
+  }
+}

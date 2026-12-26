@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾倫米世界 — 創世史詩與雙神傳說</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-main: 'Outfit', 'Noto Sans TC', sans-serif;
+  --font-game: 'Fredoka', 'Noto Sans TC', sans-serif;
+  
+  /* Color Palette */
+  --elan-blue-light: #7dd3fc;
+  --elan-blue: #38bdf8;
+  --elan-blue-deep: #0284c7;
+  --elan-glow: rgba(56, 189, 248, 0.4);
+  
+  --misen-orange-light: #fdba74;
+  --misen-orange: #f97316;
+  --misen-orange-deep: #ea580c;
+  --misen-glow: rgba(249, 115, 22, 0.4);
+  
+  --bg-dark: #06050b;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --border-card: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, rgba(30, 27, 75, 0.4) 0%, rgba(15, 12, 30, 0.95) 50%, var(--bg-dark) 100%), url('bg_map.jpg') no-repeat center top;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+  color: #e2e8f0;
+  font-family: var(--font-main);
+  min-height: 100vh;
+  padding: 30px 20px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-card);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid #ffd700;
+  padding-bottom: 2px;
+}
+
+/* Header Section */
+header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+header h1 {
+  font-family: var(--font-game);
+  font-size: 2.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  filter: drop-shadow(0 4px 12px rgba(255, 215, 0, 0.15));
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* Mythos / Genesis Block */
+.genesis-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 40px;
+  margin-bottom: 40px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.genesis-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.section-title {
+  font-family: var(--font-game);
+  font-size: 1.6rem;
+  color: #ffd700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+}
+
+.genesis-content {
+  font-size: 1.05rem;
+  color: #cbd5e1;
+  text-align: justify;
+}
+
+.genesis-content p {
+  margin-bottom: 20px;
+}
+
+.genesis-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Faction Grid */
+.faction-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 45px;
+}
+
+@media (max-width: 768px) {
+  .faction-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.faction-card {
+  background: rgba(15, 12, 30, 0.6);
+  border-radius: 20px;
+  padding: 30px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.faction-card.elan {
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.05);
+}
+
+.faction-card.misen {
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  box-shadow: inset 0 0 20px rgba(249, 115, 22, 0.05);
+}
+
+.faction-card:hover {
+  transform: translateY(-5px);
+}
+
+.faction-card.elan:hover {
+  box-shadow: 0 10px 30px var(--elan-glow), inset 0 0 25px rgba(56, 189, 248, 0.1);
+}
+
+.faction-card.misen:hover {
+  box-shadow: 0 10px 30px var(--misen-glow), inset 0 0 25px rgba(249, 115, 22, 0.1);
+}
+
+.faction-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.elan .faction-badge {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--elan-blue-light);
+  border: 1px solid var(--elan-blue);
+}
+
+.misen .faction-badge {
+  background: rgba(249, 115, 22, 0.15);
+  color: var(--misen-orange-light);
+  border: 1px solid var(--misen-orange);
+}
+
+.faction-name {
+  font-family: var(--font-game);
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.elan .faction-name {
+  color: #fff;
+  text-shadow: 0 0 10px var(--elan-glow);
+}
+
+.misen .faction-name {
+  color: #fff;
+  text-shadow: 0 0 10px var(--misen-glow);
+}
+
+.faction-philosophy {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 20px;
+  padding-left: 10px;
+}
+
+.elan .faction-philosophy {
+  border-left: 3px solid var(--elan-blue);
+}
+
+.misen .faction-philosophy {
+  border-left: 3px solid var(--misen-orange);
+}
+
+.faction-desc {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.faction-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.spec-label {
+  color: #64748b;
+}
+
+.spec-val {
+  font-weight: 600;
+}
+
+.elan .spec-val { color: var(--elan-blue-light); }
+.misen .spec-val { color: var(--misen-orange-light); }
+
+/* Geography Section */
+.geography-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 40px;
+  margin-bottom: 40px;
+  backdrop-filter: blur(10px);
+}
+
+.region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.region-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: background 0.3s;
+}
+
+.region-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 640px) {
+  .region-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+.region-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.region-name {
+  font-family: var(--font-game);
+  font-size: 1.2rem;
+  color: #ffd700;
+  margin-bottom: 4px;
+}
+
+.region-badge {
+  font-size: 0.72rem;
+  color: #88aacc;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.region-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Call to Action */
+.cta-box {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(249, 115, 22, 0.05) 100%);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+.cta-title {
+  font-family: var(--font-game);
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.cta-desc {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #e0a96d, #ffd700);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  margin-top: 50px;
+  color: #475569;
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Navigation -->
+  <nav class="nav-menu">
+    <a href="index.html" class="nav-link">⚔️ 艾倫米世界 戰場</a>
+    <div class="nav-links">
+      <a href="story.html" class="nav-link active">📜 創世故事</a>
+      <a href="guide.html" class="nav-link">📖 戰鬥指南</a>
+      <a href="tutorial.html" class="nav-link">💡 自創教學</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>艾倫米世界：雙神傳說</h1>
+    <div class="subtitle">The Genesis & Faction Feud of Ellenmi</div>
+  </header>
+
+  <!-- Genesis -->
+  <section class="genesis-section">
+    <div class="section-title">✨ 創世史詩與赫爾加德大陸</div>
+    <div class="genesis-content">
+      <p>太古混沌之中，僅存荒蕪。此時，兩股強大的神之意志於虛空中交匯，這便是**星光女神「艾倫 (Ellen)」**與**熔岩磐石之神「米森 (Vincent)」**。她們以偉大的神力開天闢地，合力鑄造了這片生機勃勃的**「赫爾加德大陸 (Helgard)」**，在此展開榮譽對抗。整個世人繁衍的雙神世界，則被尊稱為**「艾倫米世界 (Ellenmi World)」**。</p>
+      <p>女神**艾倫**以無窮星辰凝聚為風與清泉，播撒聖光，教化凡間，建立了法律與智慧的殿堂；男神**米森**以熾熱心火熔鑄出山川、鐵礦與大地，在暗影深處設下考驗，淬鍊力量與不屈的靈魂。</p>
+      <p>為了印證各自對生命與力量的領悟，兩位創世神立下「雙神之約」：她們隱去神性，各引導一支誓死效忠的陣營，在赫爾加德大陸的版圖上，展開了一場關乎榮譽的權力角逐。這場代理人對決，將由你——戰場的主宰者，來親眼見證。</p>
+    </div>
+  </section>
+
+  <!-- Factions -->
+  <section class="faction-container">
+    <!-- Elan Faction -->
+    <div class="faction-card elan">
+      <span class="faction-badge">ELLEN COVENANT</span>
+      <h2 class="faction-name">🔷 艾倫陣營：星曜同盟</h2>
+      <p class="faction-philosophy">「星光指引群賢，聖光守護凡塵。唯秩序與智慧，得享永恆。」</p>
+      <p class="faction-desc">由女神艾倫所指引的陣營。崇尚理性的規律、璀璨的元素魔法與不可侵犯的秩序。其信徒善於借助天際之光築起堅壁，以柔和的水與疾風擊退敵手，追求戰鬥的精準與和諧。</p>
+      <div class="faction-specs">
+        <div class="spec-item">
+          <span class="spec-label">主導元素：</span>
+          <span class="spec-val">聖（Holy） / 水（Water） / 風（Wind）</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">主戰種族：</span>
+          <span class="spec-val">人類（Humanoid）/ 龍族（Dragon） / 植物（Plant）</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">戰術核心：</span>
+          <span class="spec-val">聖光護盾、持續治癒、精準魔導輸出</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misen Faction -->
+    <div class="faction-card misen">
+      <span class="faction-badge">VINCENT LEGION</span>
+      <h2 class="faction-name">🔶 米森陣營：源能軍團</h2>
+      <p class="faction-philosophy">「歷經熔岩淬鍊，方成不碎磐石。唯鐵血與堅韌，方能登頂。」</p>
+      <p class="faction-desc">由男神米森所帶領的陣營。尊崇生存的本能、無可匹敵的肉體力量與暗影魔能。其信徒在狂暴的烈火中沐浴，在死亡的暗影邊緣徘徊，憑藉狂野的攻擊與頑強的生命力，誓要撕碎一切偽善的秩序。</p>
+      <div class="faction-specs">
+        <div class="spec-item">
+          <span class="spec-label">主導元素：</span>
+          <span class="spec-val">火（Fire） / 土（Earth） / 暗（Shadow）</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">主戰種族：</span>
+          <span class="spec-val">惡魔（Demon）/ 不死（Undead） / 龍族（Dragon）</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">戰術核心：</span>
+          <span class="spec-val">烈焰爆發、暗影吸血、高防反傷守衛</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Geography -->
+  <section class="geography-section">
+    <div class="section-title">🗺️ 赫爾加德大陸地理誌 (Helgard Continent)</div>
+    <div class="region-list">
+      
+      <div class="region-card">
+        <div class="region-meta">
+          <span class="region-name">📍 艾爾多利亞 (Eldoria)</span>
+          <span class="region-badge" style="color:var(--elan-blue-light)">艾倫陣營核心領土</span>
+        </div>
+        <div class="region-desc">
+          位於大陸東部，溫帶草原氣候，陽光普照。由精靈與人類組成的同盟在此建立了雄偉的石造城邦，以「聖光尖塔」為中心維繫著整個同盟的秩序與魔法真理。
+        </div>
+      </div>
+
+      <div class="region-card">
+        <div class="region-meta">
+          <span class="region-name">📍 灰燼平原 (The Ashen Plains)</span>
+          <span class="region-badge" style="color:var(--misen-orange-light)">米森陣營核心領土</span>
+        </div>
+        <div class="region-desc">
+          地處南方的大型地質裂谷，佈滿活火山與流淌的熔岩大河。強悍的戰士在此集結，崇尚弱肉強食，以爆烈的火元素魔法熔煉出征服世界的熔岩甲兵。
+        </div>
+      </div>
+
+      <div class="region-card">
+        <div class="region-meta">
+          <span class="region-name">📍 北境荒原 (Northern Wilds)</span>
+          <span class="region-badge" style="color:var(--misen-orange-light)">米森陣營極寒試煉場</span>
+        </div>
+        <div class="region-desc">
+          位於最北方的冰封禁區，終年風雪呼嘯。環境惡劣，是源能軍團用以考驗信徒生命極限、淬鍊不屈靈魂與物理重擊能力的寒冬生存基地。
+        </div>
+      </div>
+
+      <div class="region-card">
+        <div class="region-meta">
+          <span class="region-name">📍 深木密林 (Deepwood / Oakhaven)</span>
+          <span class="region-badge" style="color:var(--elan-blue-light)">艾倫陣營守護領土</span>
+        </div>
+        <div class="region-desc">
+          東部的巨木森林與世界之樹延伸支系，與港口城市奧克海文相接。古老的藤蔓植物族與精靈在此守護生命的律動，對意圖破壞自然的入侵者懷有警惕。
+        </div>
+      </div>
+
+      <div class="region-card">
+        <div class="region-meta">
+          <span class="region-name">📍 龍吼山脈 (Dragoon Peaks)</span>
+          <span class="region-badge">中立 / 巨龍之巔</span>
+        </div>
+        <div class="region-desc">
+          西方陡峭的山脈，高聳入雲。傲慢的元素古龍在此築巢，擁有極高的元素免疫力與強橫身軀，不輕易介入雙神紛爭，卻是兩大陣營拉攏的終極力量。
+        </div>
+      </div>
+
+      <div class="region-card">
+        <div class="region-meta">
+          <span class="region-name">📍 影霧沼澤 (Shadowmist Marsh)</span>
+          <span class="region-badge">中立 / 迷霧沼地</span>
+        </div>
+        <div class="region-desc">
+          橫亙在大陸中西部的沼澤區，終年瀰漫著淡紫色劇毒迷霧與亡靈障氣。擅長使用暗影與劇毒的隱士避居於此，維持著這片死忌之地的脆弱平衡。
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-box">
+    <div class="cta-title">雙神已下達神諭，戰事一觸即發</div>
+    <div class="cta-desc">是代表智慧與秩序的「艾倫同盟」能洗禮凡世，還是信奉力量與鐵血的「米森軍團」能征服大陸？</div>
+    <div class="btn-group">
+      <a href="index.html" class="btn primary">進入艾倫米世界戰場</a>
+      <a href="guide.html" class="btn secondary">研讀戰鬥指南</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    艾倫米世界 劍與魔法的大陸 · 雙神試煉版本 © 2026
+  </footer>
+</div>
+</body>
+</html>

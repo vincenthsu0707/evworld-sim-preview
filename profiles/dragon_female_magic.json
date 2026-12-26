@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "name": "冰龍女法師",
+    "race": "dragon",
+    "base_element": "water",
+    "story": "掌握冰雪之力的龍族女法師，以絕對零度封印一切。龍族全免傷天賦讓她在施法期間屹立不倒。當敵方處於冰凍狀態時，能發動「爆擊加成」，使爆擊傷害提升 50%！",
+    "image_url": "avatars/dragon_f_magic.png",
+    "image_url_full": "avatars/dragon_female_magic_full.png",
+    "sprites": {
+      "idle": "sprites/dragon_female_magic/idle.png",
+      "cast": "sprites/dragon_female_magic/cast.png",
+      "attack": "sprites/dragon_female_magic/attack.png",
+      "hit": "sprites/dragon_female_magic/hit.png",
+      "ko": "sprites/dragon_female_magic/ko.png",
+      "victory": "sprites/dragon_female_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 15,
+    "AGI": 50,
+    "VIT": 40,
+    "INT": 95,
+    "DEX": 65,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "ice_crystal",
+      "name": "冰晶術",
+      "element": "water",
+      "skill_type": "damage",
+      "base_damage": 270,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "frost_dragon",
+      "name": "霜龍衝擊",
+      "element": "water",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "glacier_burst",
+      "name": "冰河崩裂",
+      "element": "water",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.5,
+    "condition": "enemy_frozen"
+  }
+}

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾倫米世界 — 戰鬥指南</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font-main: 'Outfit', sans-serif;
+  --font-game: 'Fredoka', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+body {
+  background: radial-gradient(circle at center, rgba(20,18,38,0.78) 0%, rgba(8,7,15,0.94) 60%, #030307 100%), url('bg_map.jpg') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+  color: #d1d5db;
+  font-family: var(--font-main);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+h1 {
+  text-align: center;
+  font-family: var(--font-game);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffd700, #d4af37, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #8899aa;
+  font-size: 0.9rem;
+  margin-bottom: 32px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a0c4e0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.back-btn:hover { opacity: 1; }
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: var(--font-game);
+  font-size: 1.3rem;
+  color: #ffd700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Element Matrix ── */
+.elem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.elem-table th, .elem-table td {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 7px 5px;
+  text-align: center;
+}
+
+.elem-table th {
+  background: rgba(255,255,255,0.05);
+  color: #aab;
+  font-size: 0.72rem;
+}
+
+.elem-table .row-header {
+  background: rgba(255,255,255,0.05);
+  color: #aab;
+  font-weight: 600;
+}
+
+.cell-2x  { background: rgba(239,68,68,0.25);  color: #fca5a5; font-weight: 700; }
+.cell-05x { background: rgba(56,189,248,0.15); color: #7dd3fc; }
+.cell-0x  { background: rgba(0,0,0,0.3);        color: #555;    }
+.cell-1x  { color: #667788; }
+
+.elem-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.elem-neutral { background: rgba(136,153,170,0.15); color: #8899aa; border: 1px solid rgba(136,153,170,0.3); }
+.elem-water   { background: rgba(56,189,248,0.15);  color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); }
+.elem-fire    { background: rgba(249,115,22,0.15);  color: #f97316; border: 1px solid rgba(249,115,22,0.3); }
+.elem-earth   { background: rgba(74,222,128,0.15);  color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+.elem-wind    { background: rgba(163,230,53,0.15);  color: #a3e635; border: 1px solid rgba(163,230,53,0.3); }
+.elem-holy    { background: rgba(253,224,71,0.15);  color: #fde047; border: 1px solid rgba(253,224,71,0.3); }
+.elem-shadow  { background: rgba(168,85,247,0.15);  color: #a855f7; border: 1px solid rgba(168,85,247,0.3); }
+
+/* ── Race Cards ── */
+.race-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.race-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.race-name {
+  font-family: var(--font-game);
+  font-size: 1rem;
+  color: #e2c97e;
+  margin-bottom: 6px;
+}
+
+.race-trait {
+  font-size: 0.78rem;
+  color: #88aacc;
+  line-height: 1.5;
+}
+
+.race-badge {
+  display: inline-block;
+  background: rgba(255,215,0,0.12);
+  border: 1px solid rgba(255,215,0,0.25);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  color: #ffd700;
+  margin-bottom: 6px;
+}
+
+/* ── Skill Type Cards ── */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.skill-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.skill-type-name {
+  font-family: var(--font-game);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.skill-desc {
+  font-size: 0.78rem;
+  color: #8899aa;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.skill-fields {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #667799;
+}
+
+.skill-fields span {
+  display: block;
+  margin-top: 2px;
+}
+
+/* neutral special */
+.neutral-note {
+  background: rgba(136,153,170,0.08);
+  border: 1px solid rgba(136,153,170,0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: #a0b8cc;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.neutral-note strong { color: #c8d8e8; }
+
+/* legend */
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot {
+  width: 28px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.nav-link.active {
+  border-bottom: 2px solid #ffd700;
+  padding-bottom: 2px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Navigation -->
+  <nav class="nav-menu">
+    <a href="index.html" class="nav-link">⚔️ 艾倫米世界 戰場</a>
+    <div class="nav-links">
+      <a href="story.html" class="nav-link">📜 創世故事</a>
+      <a href="guide.html" class="nav-link active">📖 戰鬥指南</a>
+      <a href="tutorial.html" class="nav-link">💡 自創教學</a>
+    </div>
+  </nav>
+
+  <h1>艾倫米世界 戰鬥指南</h1>
+  <p class="subtitle">屬性相剋 · 種族特性 · 技能系統</p>
+
+  <!-- ── 屬性相剋表 ── -->
+  <div class="section">
+    <div class="section-title">⚔️ 屬性相剋表</div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot cell-2x">2×</div> 剋制（雙倍傷害）</div>
+      <div class="legend-item"><div class="legend-dot cell-05x">½</div> 抵抗（半傷）</div>
+      <div class="legend-item"><div class="legend-dot cell-0x">0</div> 免疫（無效）</div>
+      <div class="legend-item"><div class="legend-dot cell-1x" style="background:rgba(255,255,255,0.04)">1×</div> 普通</div>
+    </div>
+
+    <div style="overflow-x:auto">
+    <table class="elem-table">
+      <thead>
+        <tr>
+          <th>攻擊 ╲ 防禦</th>
+          <th><span class="elem-badge elem-neutral">⚪ 無</span></th>
+          <th><span class="elem-badge elem-water">💧 水</span></th>
+          <th><span class="elem-badge elem-fire">🔥 火</span></th>
+          <th><span class="elem-badge elem-earth">🌿 土</span></th>
+          <th><span class="elem-badge elem-wind">🌪️ 風</span></th>
+          <th><span class="elem-badge elem-holy">✨ 聖</span></th>
+          <th><span class="elem-badge elem-shadow">🌑 暗</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-neutral">⚪ 無</span></td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+        </tr>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-water">💧 水</span></td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-2x">2×</td>
+          <td class="cell-1x">1×</td><td class="cell-05x">½</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+        </tr>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-fire">🔥 火</span></td>
+          <td class="cell-1x">1×</td><td class="cell-05x">½</td><td class="cell-1x">1×</td>
+          <td class="cell-2x">2×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+        </tr>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-earth">🌿 土</span></td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-05x">½</td>
+          <td class="cell-1x">1×</td><td class="cell-2x">2×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+        </tr>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-wind">🌪️ 風</span></td>
+          <td class="cell-1x">1×</td><td class="cell-2x">2×</td><td class="cell-1x">1×</td>
+          <td class="cell-05x">½</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+        </tr>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-holy">✨ 聖</span></td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-0x">0×</td><td class="cell-2x">2×</td>
+        </tr>
+        <tr>
+          <td class="row-header"><span class="elem-badge elem-shadow">🌑 暗</span></td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-1x">1×</td>
+          <td class="cell-1x">1×</td><td class="cell-1x">1×</td><td class="cell-2x">2×</td><td class="cell-0x">0×</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="neutral-note">
+      <strong>⚡ 無屬性特權：</strong>無屬性技能對任何對手皆為 1× 傷害，不受剋制，同時穿透目標 <strong>15%</strong> 防禦減傷，且 DPS 上限提高至 <strong>140</strong>（其他屬性為 120）。代價是永遠無法打出 2× 弱點爆發。
+    </div>
+  </div>
+
+  <!-- ── 雙神陣營對抗 ── -->
+  <div class="section">
+    <div class="section-title">🛡️ 雙神陣營對抗</div>
+    <p style="font-size: 0.85rem; color: #8899aa; margin-bottom: 16px; line-height: 1.6;">
+      艾倫米世界的所有角色都隸屬於兩大創世陣營之一，不同陣營有各自擅長的元素與核心戰術。在模擬器中，您可以派遣兩大陣營的角色進行榮譽對決。
+    </p>
+    <div class="race-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+      
+      <div class="race-card" style="border-color: rgba(56, 189, 248, 0.2); background: rgba(56, 189, 248, 0.02);">
+        <div class="race-badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">ELLEN COVENANT</div>
+        <div class="race-name" style="color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.2);">🔷 艾倫陣營 (星曜同盟)</div>
+        <div class="race-trait" style="font-size: 0.8rem; color: #cbd5e1; margin-top: 8px;">
+          <strong>主導元素：</strong>聖耀、水流、疾風（Holy, Water, Wind）<br>
+          <strong>代表精神：</strong>智慧、秩序、守護與優雅。<br>
+          <strong>戰術特色：</strong>以聖光護盾（Shield）吸收高額傷害，利用水與風元素進行遠程魔導爆發與持續治療（Heal）。
+        </div>
+      </div>
+
+      <div class="race-card" style="border-color: rgba(249, 115, 22, 0.2); background: rgba(249, 115, 22, 0.02);">
+        <div class="race-badge" style="background: rgba(249, 115, 22, 0.15); color: #f97316; border-color: rgba(249, 115, 22, 0.3);">VINCENT LEGION</div>
+        <div class="race-name" style="color: #f97316; text-shadow: 0 0 8px rgba(249, 115, 22, 0.2);">🔶 米森陣營 (源能軍團)</div>
+        <div class="race-trait" style="font-size: 0.8rem; color: #cbd5e1; margin-top: 8px;">
+          <strong>主導元素：</strong>烈火、磐石、暗影（Fire, Earth, Shadow）<br>
+          <strong>代表精神：</strong>力量、生存、鋼鐵與暗影。<br>
+          <strong>戰術特色：</strong>以極高的物理力量（STR）與烈火進行爆發傷害，利用土元素的高防禦力（VIT）與暗影吸血（Lifesteal）進行極限拉鋸。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 種族特性 ── -->
+  <div class="section">
+    <div class="section-title">🧬 種族特性</div>
+    <div class="race-grid">
+
+      <div class="race-card">
+        <div class="race-badge">HUMANOID</div>
+        <div class="race-name">👤 人類</div>
+        <div class="race-trait">六維分配最均衡，無特殊天賦加成，但無種族弱點。適合新手與全能型設計。</div>
+      </div>
+
+      <div class="race-card">
+        <div class="race-badge">DEMON</div>
+        <div class="race-name">😈 惡魔</div>
+        <div class="race-trait">天生親近暗屬性能量，魔法傷害輸出穩定。INT 分配較高者如魚得水。</div>
+      </div>
+
+      <div class="race-card">
+        <div class="race-badge">UNDEAD</div>
+        <div class="race-name">💀 不死</div>
+        <div class="race-trait">受到治癒技能時反而<strong style="color:#fca5a5">受到傷害</strong>（heal 對不死族變成扣血），天生免疫毒素。聖屬性克星。</div>
+      </div>
+
+      <div class="race-card">
+        <div class="race-badge">PLANT</div>
+        <div class="race-name">🌿 植物</div>
+        <div class="race-trait">被動減傷 <strong style="color:#4ade80">15%</strong>，所有來源傷害皆有效。VIT 看似不高卻比實際更耐打。</div>
+      </div>
+
+      <div class="race-card">
+        <div class="race-badge">DRAGON</div>
+        <div class="race-name">🐉 龍族</div>
+        <div class="race-trait">所有元素攻擊傷害額外 <strong style="color:#f97316">×0.85</strong> 減免（元素抵抗天賦），是對抗魔法系的最佳種族。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 技能種類 ── -->
+  <div class="section">
+    <div class="section-title">🎴 技能種類</div>
+    <div class="skill-grid">
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#ef4444">⚔️ 傷害技 damage</div>
+        <div class="skill-desc">對敵方造成物理或魔法傷害，受屬性相剋矩陣影響。加上 <code>is_magic: true</code> 則改用魔法公式（MATK 基礎）。</div>
+        <div class="skill-fields">
+          <span>base_damage：1 ~ 999</span>
+          <span>DPS 上限：120（無屬性 140）</span>
+          <span>cooldown ≥ 500ms</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#ec4899">🩸 吸血技 lifesteal</div>
+        <div class="skill-desc">造成傷害的同時，依 lifesteal_pct 比例回復自身 HP。攻擊就是治療，持久戰強勢。</div>
+        <div class="skill-fields">
+          <span>base_damage：1 ~ 999</span>
+          <span>lifesteal_pct：5% ~ 50%</span>
+          <span>DPS 上限：120（無屬性 140）</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#22c55e">💚 治癒技 heal</div>
+        <div class="skill-desc">回復自身 HP。對不死族角色使用時效果反轉，造成等量傷害。配合 self_hp_pct < 30 條件使用最佳。</div>
+        <div class="skill-fields">
+          <span>base_heal：1 ~ 800</span>
+          <span>無 DPS 上限限制</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#60a5fa">🛡️ 護盾技 shield</div>
+        <div class="skill-desc">為自身附加護盾值，任意一次攻擊命中後護盾立即消失（吸收傷害後歸零）。時間到也會消散。</div>
+        <div class="skill-fields">
+          <span>base_shield：1 ~ 1200</span>
+          <span>shield_duration：1 ~ 30 秒</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#a78bfa">✨ 回魔技 restore_sp</div>
+        <div class="skill-desc">回復自身 SP（查克拉／魔力）。目前 SP 系統預留中，回魔技能在 v2 加入 SP 消耗機制後完整生效。</div>
+        <div class="skill-fields">
+          <span>base_sp：1 ~ 300</span>
+          <span>（v2 後正式啟用）</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 技能觸發條件 ── -->
+  <div class="section">
+    <div class="section-title">⏱️ 技能觸發條件</div>
+    <div class="skill-grid">
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#fbbf24">always</div>
+        <div class="skill-desc">冷卻完成後立即觸發，無條件發動。主力輸出技能的標準條件。</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#f87171">enemy_hp_pct &lt; 50</div>
+        <div class="skill-desc">敵方 HP 低於 50% 時才可發動。用於追擊或終結技，讓角色在對手殘血時爆發。</div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#34d399">self_hp_pct &lt; 30</div>
+        <div class="skill-desc">自身 HP 低於 30% 時觸發。適合治癒、護盾或反撲技能，在瀕死時啟動逆轉機制。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── 被動技能系統 ── -->
+  <div class="section">
+    <div class="section-title">🔮 被動技能系統 (Passive Skills)</div>
+    <p style="font-size: 0.85rem; color: #8899aa; margin-bottom: 16px; line-height: 1.6;">
+      除了主動釋放的技能，每位角色可擁有一項**被動天賦**。被動技能由 <code>type</code> (種類)、<code>value</code> (加成值) 及 <code>condition</code> (觸發條件) 組成：
+    </p>
+    <div class="skill-grid">
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#fb7185">🛡️ 反彈傷害 thorns</div>
+        <div class="skill-desc">當受到敵方傷害時，按比例將部分傷害反彈給攻擊者。適合高防禦力（VIT）的肉盾型角色。</div>
+        <div class="skill-fields">
+          <span>value 限制：0.01 ~ 0.35 (1% ~ 35%)</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#f43f5e">💥 爆擊加成 crit_bonus</div>
+        <div class="skill-desc">當打出爆擊時，額外提升爆擊傷害的倍率。能與高幸運值（LUK）角色產生強大配合。</div>
+        <div class="skill-fields">
+          <span>value 限制：0.01 ~ 0.60 (1% ~ 60%)</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#10b981">🩸 普攻吸血 lifedrain</div>
+        <div class="skill-desc">進行普通物理/魔法攻擊時，依傷害比例回復自身生命值。提供穩定的續航力。</div>
+        <div class="skill-fields">
+          <span>value 限制：0.01 ~ 0.20 (1% ~ 20%)</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#f59e0b">😤 背水一戰 berserker</div>
+        <div class="skill-desc">隨著自身損失 HP 比例的增加，按比例提升造成的攻擊傷害。血量越低，傷害越驚人。</div>
+        <div class="skill-fields">
+          <span>value 限制：0.01 ~ 0.50 (1% ~ 50%)</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#3b82f6">🌿 自動回復 regen</div>
+        <div class="skill-desc">冷卻完成且滿足條件時，每回合依最大生命值比例自動回復 HP。</div>
+        <div class="skill-fields">
+          <span>value 限制：0.01 ~ 0.03 (1% ~ 3%)</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-type-name" style="color:#a78bfa">⚡ 被動特殊觸發條件</div>
+        <div class="skill-desc">除了 <code>always</code>、<code>self_hp_pct &lt; 30</code>，被動技能更可綁定異常狀態：</div>
+        <div class="skill-fields" style="margin-top:4px">
+          <span>• enemy_frozen (敵方處於冰凍狀態)</span>
+          <span>• enemy_stunned (敵方處於暈眩狀態)</span>
+          <span>• enemy_burning (敵方處於燃燒狀態)</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:16px 0;color:#445566;font-size:0.78rem">
+    艾倫米世界 戰鬥指南 © 2026 · <a href="index.html" style="color:#667788">返回模擬器</a>
+  </div>
+</div>
+</body>
+</html>

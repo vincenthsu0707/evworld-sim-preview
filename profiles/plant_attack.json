@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "疾風荊棘手",
+    "race": "plant",
+    "base_element": "wind",
+    "story": "化身疾風的植物獵手，以荊棘之速突穿敵陣。植物族固定減傷 15% 使她比外表更耐打，速攻之下令對手猝不及防。\n疾風般的植物獵手，追求速度與爆擊。\n[被動技能：爆擊加成 (隨時)]",
+    "image_url": "avatars/plant_attack.png",
+    "image_url_full": "avatars/plant_attack_full.png",
+    "sprites": {
+      "idle": "sprites/plant_attack/idle.png",
+      "cast": "sprites/plant_attack/cast.png",
+      "attack": "sprites/plant_attack/attack.png",
+      "hit": "sprites/plant_attack/hit.png",
+      "ko": "sprites/plant_attack/ko.png",
+      "victory": "sprites/plant_attack/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 90,
+    "AGI": 75,
+    "VIT": 20,
+    "INT": 10,
+    "DEX": 65,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "thorn_combo",
+      "name": "荊棘連擊",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 330,
+      "cast_time": 100,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "wind_thrust",
+      "name": "疾風突刺",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 300,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "cyclone_slash",
+      "name": "旋風斬",
+      "element": "wind",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 700,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.3,
+    "condition": "always"
+  }
+}

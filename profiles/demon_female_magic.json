@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "name": "魅影女術士",
+    "race": "demon",
+    "base_element": "shadow",
+    "story": "以妖冶魅力掩蓋致命術法的惡魔女巫。敵人尚未察覺危險時，已陷入無盡黑暗的詛咒之中。\n以妖冶魅力隱蔽致命術法，斬殺期爆發。\n[被動技能：爆擊加成 (敵方 HP < 50%)]",
+    "image_url": "avatars/demon_f_magic.png",
+    "image_url_full": "avatars/demon_female_magic_full.png",
+    "sprites": {
+      "idle": "sprites/demon_female_magic/idle.png",
+      "cast": "sprites/demon_female_magic/cast.png",
+      "attack": "sprites/demon_female_magic/attack.png",
+      "hit": "sprites/demon_female_magic/hit.png",
+      "ko": "sprites/demon_female_magic/ko.png",
+      "victory": "sprites/demon_female_magic/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 20,
+    "AGI": 55,
+    "VIT": 30,
+    "INT": 95,
+    "DEX": 60,
+    "LUK": 40
+  },
+  "skills": [
+    {
+      "skill_id": "charm_curse",
+      "name": "魅惑詛咒",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 260,
+      "cast_time": 400,
+      "cooldown": 3000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "shadow_nova_f",
+      "name": "暗影新星",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 800,
+      "cooldown": 5000,
+      "condition": "always",
+      "is_magic": true
+    },
+    {
+      "skill_id": "abyss_crack",
+      "name": "深淵崩裂",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 840,
+      "cast_time": 1200,
+      "cooldown": 8000,
+      "condition": "enemy_hp_pct < 50",
+      "is_magic": true
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.45,
+    "condition": "enemy_hp_pct < 50"
+  }
+}

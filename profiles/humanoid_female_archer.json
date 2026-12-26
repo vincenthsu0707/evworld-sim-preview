@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "聖弓女獵手",
+    "race": "humanoid",
+    "base_element": "holy",
+    "story": "神殿派遣的精英弓手，以聖光箭矢追蹤一切邪惡。超高 AGI 與 DEX 讓每一箭都快準狠，鮮少落空。\n超高 AGI/DEX 射手，追求爆發性的極致爆擊傷害。\n[被動技能：爆擊加成 (隨時)]",
+    "image_url": "avatars/humanoid_f_archer.png",
+    "image_url_full": "avatars/humanoid_f_archer_full.png",
+    "sprites": {
+      "idle": "sprites/humanoid_female_archer/idle.png",
+      "cast": "sprites/humanoid_female_archer/cast.png",
+      "attack": "sprites/humanoid_female_archer/attack.png",
+      "hit": "sprites/humanoid_female_archer/hit.png",
+      "ko": "sprites/humanoid_female_archer/ko.png",
+      "victory": "sprites/humanoid_female_archer/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 40,
+    "AGI": 90,
+    "VIT": 25,
+    "INT": 20,
+    "DEX": 90,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "holy_rain",
+      "name": "聖光箭雨",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 320,
+      "cast_time": 200,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "piercing_bolt",
+      "name": "穿心聖箭",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 400,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "destiny_arrow",
+      "name": "天命神箭",
+      "element": "holy",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 600,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "crit_bonus",
+    "value": 0.4,
+    "condition": "always"
+  }
+}

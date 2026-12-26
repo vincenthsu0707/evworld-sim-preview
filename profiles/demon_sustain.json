@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "name": "虛空魔將",
+    "race": "demon",
+    "base_element": "neutral",
+    "story": "不可動搖的惡魔將領，以虛空之力鑄就無盡防線。高體質加護盾加吸血，是最難擊倒的持久型惡魔。\n不可動搖的惡魔將領，以深淵尖刺反彈傷害。\n[被動技能：反彈傷害 (隨時)]",
+    "image_url": "avatars/demon_sustain.png",
+    "sprites": {
+      "idle": "sprites/demon_sustain/idle.png",
+      "cast": "sprites/demon_sustain/cast.png",
+      "attack": "sprites/demon_sustain/attack.png",
+      "hit": "sprites/demon_sustain/hit.png",
+      "ko": "sprites/demon_sustain/ko.png",
+      "victory": "sprites/demon_sustain/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 45,
+    "AGI": 35,
+    "VIT": 90,
+    "INT": 50,
+    "DEX": 45,
+    "LUK": 35
+  },
+  "skills": [
+    {
+      "skill_id": "void_shield",
+      "name": "虛空護盾",
+      "element": "neutral",
+      "skill_type": "shield",
+      "base_shield": 700,
+      "shield_duration": 15,
+      "cast_time": 500,
+      "cooldown": 10000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "demon_strike",
+      "name": "魔將衝擊",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 350,
+      "cast_time": 400,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "life_drain",
+      "name": "生命汲取",
+      "element": "neutral",
+      "skill_type": "lifesteal",
+      "base_damage": 300,
+      "lifesteal_pct": 0.35,
+      "cast_time": 300,
+      "cooldown": 4000,
+      "condition": "self_hp_pct < 30"
+    }
+  ],
+  "passive": {
+    "type": "thorns",
+    "value": 0.25,
+    "condition": "always"
+  }
+}

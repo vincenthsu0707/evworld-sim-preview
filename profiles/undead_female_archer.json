@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "name": "亡骨女弓手",
+    "race": "undead",
+    "base_element": "shadow",
+    "story": "以骨矢穿透靈魂的不死女弓手。DEX 幾乎滿值讓她極少失手，不死族殘血天賦更讓她瀕死之際反擊更猛。\n瀕死時以靈魂骨矢重創對手。\n[被動技能：背水一戰 (自身 HP < 30%)]",
+    "image_url": "avatars/undead_f_archer.png",
+    "image_url_full": "avatars/undead_female_archer_full.png",
+    "sprites": {
+      "idle": "sprites/undead_female_archer/idle.png",
+      "cast": "sprites/undead_female_archer/cast.png",
+      "attack": "sprites/undead_female_archer/attack.png",
+      "hit": "sprites/undead_female_archer/hit.png",
+      "ko": "sprites/undead_female_archer/ko.png",
+      "victory": "sprites/undead_female_archer/victory.png"
+    }
+  },
+  "stats": {
+    "STR": 35,
+    "AGI": 90,
+    "VIT": 20,
+    "INT": 15,
+    "DEX": 95,
+    "LUK": 45
+  },
+  "skills": [
+    {
+      "skill_id": "bone_volley",
+      "name": "骨矢連射",
+      "element": "neutral",
+      "skill_type": "damage",
+      "base_damage": 300,
+      "cast_time": 100,
+      "cooldown": 4000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "death_arrow",
+      "name": "死亡之箭",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 480,
+      "cast_time": 300,
+      "cooldown": 5000,
+      "condition": "always"
+    },
+    {
+      "skill_id": "soul_pierce",
+      "name": "靈魂穿透",
+      "element": "shadow",
+      "skill_type": "damage",
+      "base_damage": 700,
+      "cast_time": 500,
+      "cooldown": 7000,
+      "condition": "enemy_hp_pct < 50"
+    }
+  ],
+  "passive": {
+    "type": "berserker",
+    "value": 0.4,
+    "condition": "self_hp_pct < 30"
+  }
+}
